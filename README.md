@@ -36,7 +36,9 @@ every sentence traces back through the memory to the agent, the quote and the so
 The inspector runs in the browser, with nothing to install: https://mnsh0409.github.io/concordia.
 It holds the six recorded runs (three missions, GPT-4o-mini and qwen2.5:7b-instruct). Pick a mission,
 a model and an entity to see its rejected writes, its conflicts with their quotes, its denial
-flags, the fact sheets of the four memory views and the lineage of every sentence.
+flags, the fact sheets of the four memory views and the lineage of every sentence. A captioned
+screencast (5 minutes, no sound) walks through the three missions:
+https://mnsh0409.github.io/concordia/concordia-screencast.mp4.
 
 ## Requirements
 
