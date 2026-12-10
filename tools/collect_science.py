@@ -2,7 +2,8 @@
 
 For each landmark trial: candidate abstracts per channel (secondary analysis, follow-up report,
 meta-analysis, review), the primary report (held out as reference) and the registry record.
-Writes candidates.json for review; the chosen documents go to data/sources.jsonl via --finalize.
+Writes candidates.json for review; tools/finalize_science.py then writes the chosen documents to
+data/sources.jsonl.
 """
 import json, re, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET

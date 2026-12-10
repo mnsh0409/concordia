@@ -7,3 +7,5 @@ paper/
 runs/doctor.json
 data/raw/
 live/
+missions/science/data/candidates.json
+missions/science/data/primary.json

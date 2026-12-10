@@ -1,49 +1,126 @@
 # Concordia (DASFAA 2027 demo)
 
-Concordia is a shared memory for teams of LLM agents in which every write passes a
+Concordia is a shared memory for teams of LLM agents in which every write goes through a
 consistency gate. Three missions run the same gate on different schemas: five reader agents
-(English, Chinese, Japanese, German and French) read the Wikipedia articles on 48 places;
-four agents read PubMed abstracts of later papers about ten clinical trials; three agents read the official call
-pages and aggregators of twelve 2027 conferences. The gate checks each claim before it is
-committed:
+(English, Chinese, Japanese, German and French) read the Wikipedia articles on 48 places; four
+agents read 37 abstracts (36 distinct PubMed records, one review serving two trials) of later papers
+about ten clinical trials; three agents read the official call pages and aggregators of twelve 2027
+conferences. The gate checks each claim before it is committed:
 
 1. **Schema:** the attribute belongs to the entity's type and the unit to the attribute.
 2. **Where-provenance:** the quote occurs in the cited source, up to whitespace, case, reference
    marks and layout separators, or with small omissions: one contiguous stretch of the source
    covers 85% of the quote, the quote's pieces occur nearby and in order, or it matches once
    parenthetical asides are dropped from both the quote and the source. The figure must occur
-   in the quote.
+   in the quote; a date may be written in another format or sit inside a quoted range
+   ("February 16 - 18, 2027").
 3. **Parse check:** the figure as the source writes it (8.848,86 / 1,400万 / 0·87 / 15–18 November
    2027), parsed under the source's number or date format, equals the value the agent reported.
 4. **Domain:** the value lies in the attribute's range.
 5. **Key constraint with stated precision:** one value per (entity, attribute, version), where the
    version is a population's year or a deadline's submission round; two figures conflict only if
    they cannot be roundings of one value (dates: the same day, or one day apart for a deadline).
-6. **Denial constraints** across attributes (prominence <= elevation; abstract <= paper deadline
-   <= notification <= camera-ready in the same round).
+6. **Denial constraints** across attributes, such as prominence <= elevation, or, in the calendar
+   mission, abstract deadline <= paper deadline < notification <= camera-ready in the same round
+   and camera-ready < conference start (`missions/calendar/mission.json` lists them all).
 
 The first four checks reject a write; figures that conflict under check 5 are all kept, and
 violations of check 6 are flagged. A reconciler agent then labels each conflict (survey or date,
-definition, extraction error, source disagreement), qualifies each cluster of compatible figures and names a preferred
-figure where the quotes allow. The Concordia view drops a cluster only for an extraction error and
-gives a source disagreement to the cluster backed by most agents (a tie is flagged as disputed),
-whatever the reconciler preferred. Writer agents compose fact sheets
-from four memory views (append-only, last writer wins, majority vote, Concordia), and
-every sentence traces back through the memory to the agent, the quote and the source revision.
+definition, extraction error, source disagreement), qualifies each cluster of compatible figures
+and names a preferred figure where the quotes allow.
+
+Writer agents compose fact sheets from four memory views. Append-only (every write) and last
+writer wins (one value per entity and attribute: the last write) ignore the gate's verdict and
+serve as baselines. Majority vote keeps the accepted writes and, in a conflict, the cluster backed
+by the most agents, showing a tie as disputed. Concordia keeps the accepted writes and follows the
+reconciler: it drops a cluster only for an extraction error; in a survey, date or definition
+conflict it shows the reconciler's preferred figure with the others as alternatives; in a source
+disagreement it takes the cluster backed by the most agents, whatever the reconciler preferred,
+and shows a tie as disputed. A conflict left without a preferred figure is shown as disputed.
+
+Every sentence of a fact sheet cites the memory items it uses, and through them the agents'
+claims, their quotes and the source documents. A figure in a sentence that none of its cited items
+holds is marked red in the inspector and counted as `unsupported` in `metrics.json`.
 
 ## Try it
 
-The inspector runs in the browser, with nothing to install: https://mnsh0409.github.io/concordia.
-It holds the six recorded runs (three missions, GPT-4o-mini and qwen2.5:7b-instruct). Pick a mission,
-a model and an entity to see its rejected writes, its conflicts with their quotes, its denial
-flags, the fact sheets of the four memory views and the lineage of every sentence. A captioned
-screencast (5 minutes, no sound) walks through the three missions:
+The inspector runs in the browser, with nothing to install: https://mnsh0409.github.io/concordia
+(offline, open `docs/index.html`). It holds the six recorded runs (three missions, GPT-4o-mini and
+qwen2.5:7b-instruct). Pick a mission, a model and an entity to see its rejected writes, its
+conflicts with their quotes, its denial flags, the fact sheets of the four memory views and the
+lineage of every sentence.
+
+The example of the paper's Fig. 1: choose Multilingual Wikipedia, gpt-4o-mini-2024-07-18, Entity
+and Denali. Under Shared memory, click Last writer wins, then `m2`: its fact-sheet sentence states
+a prominence of 1,872.593664 m, which traces to claim `c0564`, whose quote gives 20,156 feet and
+which the gate rejected as a misread figure. Click Concordia to see the two sourced prominences,
+6,118 m and 6,140 m, shown as disputed.
+
+A captioned screencast (5 minutes, no sound) walks through the three missions:
 https://mnsh0409.github.io/concordia/concordia-screencast.mp4.
 
 ## Requirements
 
 Python 3.8 or later, standard library only. Fetching needs internet access; the OpenAI
 backend needs an API key; the Ollama backend needs Ollama 0.5 or later running locally.
+
+## Replaying offline
+
+A replay needs no key, no network and no running Ollama. In a clone of this repository, one
+command per recorded run:
+
+```powershell
+python -m concordia run --backend openai --replay
+python -m concordia run --backend ollama --replay
+python -m concordia --mission science run --backend openai --replay
+python -m concordia --mission science run --backend ollama --replay
+python -m concordia --mission calendar run --backend openai --replay
+python -m concordia --mission calendar run --backend ollama --replay
+```
+
+Each replay rebuilds its run's folder, `runs\<backend>_<model>\` of the mission's folder, from the
+recorded calls in `cache\`: the extractions, reconciliations and fact sheets (`*.jsonl`) and
+`metrics.json` byte for byte, and `store.sqlite` with the same contents (its bytes depend on the
+SQLite version). To compare with the release, run `git status` afterwards: it lists at most each
+run's `run.json`, the log of the replay itself, and `store.sqlite`. The first command ends with
+`llm calls replayed 523, fetched 0, failed 0`, and its `metrics.json` counts 735 claims, 676 of
+them accepted.
+
+Useful SQL on `store.sqlite`: `SELECT * FROM lineage` (sentence to claim to source),
+`SELECT * FROM grp WHERE status='conflict'`, `SELECT reason, COUNT(*) FROM claim WHERE
+status='rejected' GROUP BY reason`. The commands are the same on Linux and macOS (with `/` in
+paths); the `.bat` scripts are for Windows.
+
+## Where the paper's numbers come from
+
+The runs are in `runs/` (Wikipedia), `missions/science/runs/` (clinical trials) and
+`missions/calendar/runs/` (conferences), one folder per model. Table 1 comes from each run's
+`metrics.json`, with percentages rounded to whole numbers:
+
+| Table 1 | `metrics.json` |
+|---|---|
+| Claims (rejected) | `gate.claims`; rejected = `gate.claims` - `gate.accepted`, by reason in `gate.rejected` |
+| Groups (in conflict) | the sum of `gate.groups`; `gate.groups.conflict`, labeled in `gate.conflict_types` |
+| Pairs (reachable) | `accuracy.pairs`; reachable = `accuracy.policies.any_accepted.correct` / pairs |
+| Correct, LWW/vote/Conc. | `accuracy.policies.lww`, `.vote`, `.concordia`: `correct` / pairs |
+| Wrong alone, LWW/vote/Conc. | the same policies: `wrong` / pairs |
+
+Last writer wins is scored per pair, averaged over which agent writes last, so its counts can be
+fractional (12.833 of 30 correct on the trials with GPT-4o-mini). Concordia's wrong preferred
+figures shown beside others are `accuracy.policies.concordia.wrong_contested`, and every pair's
+outcome is in `accuracy.per_pair`. Fact-sheet figures that no cited item holds are
+`deliverables.<view>.unsupported` of `deliverables.<view>.numbers`.
+
+The examples in the paper, in the Wikipedia run with GPT-4o-mini unless noted:
+
+| Example | Where |
+|---|---|
+| Denali's 20,156 ft reported as 6,143.68 ft (Fig. 1) | claim `c0564`; last writer wins' sentence `idx` 1 for `denali` in table `sentence` |
+| Shanghai's 70.5 million, above the domain's 50 million | claim `c0087` |
+| The four rejected writes that reworded the sentence they quoted | claims `c0150`, `c0374`, `c0681`, `c0693`; the other 54 rejected writes besides `c0087` are agent errors |
+| Lyon's area as three definitions | claims `c0121` to `c0123`, group `lyon\|area` |
+| Taipei's area, 271,8 km² read as 271,800 km² | claim `c0159` of the qwen2.5:7b-instruct run |
+| SIGMOD's initial and final decision dates | groups `sigmod27\|notification\|1` to `\|4` of the calendar run with GPT-4o-mini |
 
 ## Missions
 
@@ -89,6 +166,11 @@ python -m concordia --mission <m> run --backend openai --stages gate,reconcile,w
 python -m concordia --mission <m> run --backend ollama --stages gate,reconcile,write
 ```
 
+Every LLM call is stored in `cache\<backend>_<model>.jsonl` inside the mission folder. A repeated
+command only calls the model for requests it has not seen.
+
+### Recording history (for maintainers)
+
 `record_stage_c.bat` runs the gate, the reconciler and the writers of every mission again (after a
 change to the Concordia memory view). `record_stage_d.bat` applies two source fixes and re-runs the
 Wikipedia and calendar missions: the German Lyon and Paris articles are extracted again from their
@@ -103,26 +185,6 @@ of its cache. To extract any document again from its recorded revision:
 ```powershell
 python -m concordia refetch lyon:de paris:de
 ```
-
-Every LLM call is stored in `cache\<backend>_<model>.jsonl` inside the mission folder. A repeated
-command only calls the model for requests it has not seen.
-
-## Replaying offline
-
-```powershell
-python -m concordia run --backend openai --replay
-python -m concordia run --backend ollama --replay
-python -m concordia --mission science run --backend openai --replay
-python -m concordia --mission calendar run --backend ollama --replay
-```
-
-A replay needs no key, no network and no running Ollama. It rebuilds the run's extractions,
-reconciliations, fact sheets and `metrics.json` byte for byte, and `store.sqlite` with the same
-contents (its bytes depend on the SQLite version), in `runs\<backend>_<model>\` of the mission's
-folder. Useful SQL on `store.sqlite`: `SELECT * FROM
-lineage` (sentence to claim to source), `SELECT * FROM grp WHERE status='conflict'`, `SELECT reason,
-COUNT(*) FROM claim WHERE status='rejected' GROUP BY reason`. The commands are the same on Linux and
-macOS (with `/` in paths); the `.bat` scripts are for Windows.
 
 ## Live demonstration
 
@@ -148,12 +210,13 @@ WikiCFP (the ccf-deadlines data ship with the mission), and it has no reference 
 |---|---|
 | `entities.json` | the Wikipedia mission: languages, attributes, domains, denial constraints, 48 entities |
 | `missions/science/`, `missions/calendar/` | the other two missions, each with `mission.json`, `data/`, `cache/` and `runs/` |
+| `missions/science/data/` | `sources.jsonl` (the abstracts the agents read) and `reference.jsonl` (reference values), which a replay uses, and `selection_log.txt`, the choices `tools/finalize_science.py` made among the candidates that `tools/collect_science.py` fetches from PubMed (the candidates themselves are not published) |
 | `concordia/` | the system (gate in `memory.py`, number and date formats in `normalize.py`, agents in `agents.py`, memory views in `policies.py`) |
 | `data/` | fetched Wikipedia sources (CC BY-SA 4.0, with URL and revision id) and Wikidata reference values (CC0) |
 | `cache/` | recorded LLM calls |
-| `runs/` | one folder per backend and model: extractions, reconciliations, fact sheets, `metrics.json`, `store.sqlite` |
-| `inspector/` | the inspector (`index.html`); `python -m concordia export` writes its data, and `python tools/build_inspector.py` makes the single-file inspector `docs/index.html` |
-| `docs/` | the single-file inspector, served by GitHub Pages |
+| `runs/` | one folder per backend and model: extractions, reconciliations, fact sheets, `metrics.json`, `store.sqlite`, and `run.json` (the log of the run) |
+| `inspector/` | the inspector (`index.html`); `python -m concordia export` writes its data, `inspector/data/bundle.json` |
+| `docs/` | generated: `python tools/build_inspector.py` embeds the bundle in the inspector as `docs/index.html`, served by GitHub Pages, beside the screencast |
 | `tests/` | `python -m unittest discover -s tests` (synthetic fixtures only) |
 | `record_*.bat` | the recording scripts (Windows) |
 | `refetch_calendar.bat`, `live/` | the live demonstration and its working copy (ignored by Git) |
@@ -163,14 +226,24 @@ WikiCFP (the ccf-deadlines data ship with the mission), and it has no reference 
 
 The code is under the MIT License. The data keep the terms of their sources:
 
-- Wikipedia text in `data/` and in the recorded calls in `cache/`: CC BY-SA 4.0. Every document
-  carries its article URL and revision id. The Wikidata reference values are CC0.
-- PubMed abstracts in `missions/science/data/` and in that mission's recorded calls: copyright
-  of their publishers. They are included only so that the recorded runs replay offline; the
-  inspector shows only the sentences that the agents quoted, each linked to its PubMed record.
+- Wikipedia text in `data/`, in the recorded calls in `cache/` and in the inspector: CC BY-SA
+  4.0. Every document is pinned by its article URL and revision id. The Wikidata reference values
+  are CC0.
+- PubMed abstracts in `missions/science/data/sources.jsonl` and in that mission's recorded calls:
+  copyright of their publishers. They are included only so that the recorded runs can be inspected
+  and replayed offline, and each carries its PMID. The other abstracts used in preparing the
+  mission are not published: `tools/collect_science.py` fetches the search candidates again, and
+  `tools/finalize_science.py` lists the primary reports' PMIDs with the reference values read from
+  them. The inspector shows only the sentences that the agents quoted, each linked to its PubMed
+  record.
 - Conference call pages and WikiCFP pages in `missions/calendar/data/` and in that mission's
-  recorded calls: copyright of their owners, included for the same reason. The ccf-deadlines
-  entries come from that project's public repository, under its license.
+  recorded calls: text snapshots fetched on 6 December 2026, each with its URL, copyright of their
+  owners, included for the same reason.
+- ccf-deadlines entries in `missions/calendar/data/`: MIT License, copyright 2021 CCFDDL (see
+  `missions/calendar/data/ccf-deadlines-LICENSE.txt`), as of commit `800beca` of
+  https://github.com/ccfddl/ccf-deadlines, the version current when they were fetched.
+
+If you hold rights in any of these texts and want it removed, please open an issue.
 
 Reference values (Wikidata, the trials' primary reports, the official call pages) are used only to
 evaluate the memory, never shown to the agents.
