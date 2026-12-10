@@ -1,0 +1,286 @@
+{
+ "name": "db-calendar-2027",
+ "title": "DB conference calendar",
+ "description": "Twelve 2027 database, data-mining and IR conferences. Three agents read the official call page, the ccf-deadlines entry and the WikiCFP entry of each edition and write its research-track dates. Dates on the official pages, checked by hand, are the reference.",
+ "sources_note": "Sources: official call pages, the ccf-deadlines repository and WikiCFP; only short quotes are shown, each linked to its page.",
+ "reference_note": "Reference: dates on the official call pages, checked by hand. Correct: the same date; a deadline may also be one day off (a time-zone shift).",
+ "languages": [
+  "official",
+  "ccfddl",
+  "wikicfp"
+ ],
+ "language_names": {
+  "official": "official-site",
+  "ccfddl": "ccf-deadlines",
+  "wikicfp": "WikiCFP"
+ },
+ "channel_kind": "source",
+ "redistribute_text": false,
+ "as_of_label": "round",
+ "default_version": 1,
+ "reader": {
+  "intro": "You are the {channel_name} reader in a team of agents that compiles a calendar of conference deadlines. You read one page about a conference edition and write the dates it states for the research (main) track into the team's shared memory.",
+  "source_kind": "page",
+  "several": "for example several submission rounds, a first and a final notification, or dates of other tracks",
+  "value_text_extra": " (for example December 10, 2026 or Dec 10 or 2026-12-10 23:59:59)",
+  "value_rule": "the date as an 8-digit number YYYYMMDD (for example 20261210). If the page omits the year, use the year the page implies.",
+  "as_of_rule": "the round number when the research track has several submission rounds or cycles, each with its own deadlines (1 for the first, 2 for the second, and so on); 0 when it has a single deadline, even if the page presents that deadline as the only round.",
+  "qualifier_examples": "'abstract registration', 'final notification after revision', 'main conference only', 'AoE', 'tentative'",
+  "entity_note": " ({full_name})",
+  "agents_phrase": "Agents that read different pages about the same conference edition",
+  "definition_examples": "the research track versus another track, a first versus a final notification, the main conference versus workshop or tutorial days, deadlines stated in different time zones",
+  "max_chars": 20000
+ },
+ "attributes": {
+  "abstract_deadline": {
+   "unit": "date",
+   "dim": "date",
+   "time_varying": true,
+   "describe": "abstract registration deadline of the research track"
+  },
+  "paper_deadline": {
+   "unit": "date",
+   "dim": "date",
+   "time_varying": true,
+   "describe": "full-paper submission deadline of the research track"
+  },
+  "notification": {
+   "unit": "date",
+   "dim": "date",
+   "time_varying": true,
+   "describe": "date authors of the research track are notified of the (first) decision"
+  },
+  "camera_ready": {
+   "unit": "date",
+   "dim": "date",
+   "time_varying": true,
+   "describe": "camera-ready deadline of the research track"
+  },
+  "conference_start": {
+   "unit": "date",
+   "dim": "date",
+   "time_varying": false,
+   "describe": "first day of the conference",
+   "eval_tol_days": 0
+  }
+ },
+ "types": {
+  "edition": {
+   "domain": {
+    "abstract_deadline": [
+     "2025-06-01",
+     "2027-12-31"
+    ],
+    "paper_deadline": [
+     "2025-06-01",
+     "2027-12-31"
+    ],
+    "notification": [
+     "2025-06-01",
+     "2027-12-31"
+    ],
+    "camera_ready": [
+     "2025-06-01",
+     "2027-12-31"
+    ],
+    "conference_start": [
+     "2026-06-01",
+     "2027-12-31"
+    ]
+   },
+   "denial": [
+    {
+     "id": "dc_abstract_paper",
+     "lhs": [
+      "abstract_deadline"
+     ],
+     "op": "<=",
+     "rhs": [
+      "paper_deadline"
+     ],
+     "text": "abstract deadline <= paper deadline (same round)"
+    },
+    {
+     "id": "dc_paper_notification",
+     "lhs": [
+      "paper_deadline"
+     ],
+     "op": "<",
+     "rhs": [
+      "notification"
+     ],
+     "text": "paper deadline < notification (same round)"
+    },
+    {
+     "id": "dc_notification_camera",
+     "lhs": [
+      "notification"
+     ],
+     "op": "<=",
+     "rhs": [
+      "camera_ready"
+     ],
+     "text": "notification <= camera-ready (same round)"
+    },
+    {
+     "id": "dc_camera_conference",
+     "lhs": [
+      "camera_ready"
+     ],
+     "op": "<",
+     "rhs": [
+      "conference_start"
+     ],
+     "text": "camera-ready < conference start"
+    },
+    {
+     "id": "dc_paper_conference",
+     "lhs": [
+      "paper_deadline"
+     ],
+     "op": "<",
+     "rhs": [
+      "conference_start"
+     ],
+     "text": "paper deadline < conference start"
+    }
+   ]
+  }
+ },
+ "entities": [
+  {
+   "id": "dasfaa27",
+   "title": "DASFAA 2027",
+   "type": "edition",
+   "full_name": "Database Systems for Advanced Applications",
+   "acronym": "DASFAA",
+   "year": 2027,
+   "official": [
+    "https://dasfaa2027.github.io/"
+   ]
+  },
+  {
+   "id": "icde27",
+   "title": "ICDE 2027",
+   "type": "edition",
+   "full_name": "IEEE International Conference on Data Engineering",
+   "acronym": "ICDE",
+   "year": 2027,
+   "official": [
+    "https://icde2027.github.io/cf-research-papers.html"
+   ]
+  },
+  {
+   "id": "sigmod27",
+   "title": "SIGMOD 2027",
+   "type": "edition",
+   "full_name": "ACM SIGMOD International Conference on Management of Data",
+   "acronym": "SIGMOD",
+   "year": 2027,
+   "official": [
+    "https://2027.sigmodconf.hosting.acm.org/calls_papers_important_dates.shtml"
+   ]
+  },
+  {
+   "id": "pods27",
+   "title": "PODS 2027",
+   "type": "edition",
+   "full_name": "ACM Symposium on Principles of Database Systems",
+   "acronym": "PODS",
+   "year": 2027,
+   "official": [
+    "https://2027.sigmodconf.hosting.acm.org/calls_papers_pods_research.shtml"
+   ]
+  },
+  {
+   "id": "edbt27",
+   "title": "EDBT 2027",
+   "type": "edition",
+   "full_name": "International Conference on Extending Database Technology",
+   "acronym": "EDBT",
+   "year": 2027,
+   "official": [
+    "https://edbticdt2027.github.io/contents/EDBT_CFP.html",
+    "https://edbticdt2027.github.io/contents/main.html"
+   ]
+  },
+  {
+   "id": "icdt27",
+   "title": "ICDT 2027",
+   "type": "edition",
+   "full_name": "International Conference on Database Theory",
+   "acronym": "ICDT",
+   "year": 2027,
+   "official": [
+    "https://edbticdt2027.github.io/contents/ICDT_CFP.html"
+   ]
+  },
+  {
+   "id": "cidr27",
+   "title": "CIDR 2027",
+   "type": "edition",
+   "full_name": "Conference on Innovative Data Systems Research",
+   "acronym": "CIDR",
+   "year": 2027,
+   "official": [
+    "https://www.cidrdb.org/cidr2027/cfp.html"
+   ]
+  },
+  {
+   "id": "wsdm27",
+   "title": "WSDM 2027",
+   "type": "edition",
+   "full_name": "ACM International Conference on Web Search and Data Mining",
+   "acronym": "WSDM",
+   "year": 2027,
+   "official": [
+    "https://wsdm-conference.org/2027/cffp.html"
+   ]
+  },
+  {
+   "id": "sigir27",
+   "title": "SIGIR 2027",
+   "type": "edition",
+   "full_name": "International ACM SIGIR Conference on Research and Development in Information Retrieval",
+   "acronym": "SIGIR",
+   "year": 2027,
+   "official": [
+    "https://sigir2027.org/pages/submit-full.html",
+    "https://sigir2027.org/"
+   ]
+  },
+  {
+   "id": "ecir27",
+   "title": "ECIR 2027",
+   "type": "edition",
+   "full_name": "European Conference on Information Retrieval",
+   "acronym": "ECIR",
+   "year": 2027,
+   "official": [
+    "https://ecir2027.co.uk/"
+   ]
+  },
+  {
+   "id": "pakdd27",
+   "title": "PAKDD 2027",
+   "type": "edition",
+   "full_name": "Pacific-Asia Conference on Knowledge Discovery and Data Mining",
+   "acronym": "PAKDD",
+   "year": 2027,
+   "official": [
+    "https://www.pakdd2027.org/pages/dates"
+   ]
+  },
+  {
+   "id": "icdm27",
+   "title": "ICDM 2027",
+   "type": "edition",
+   "full_name": "IEEE International Conference on Data Mining",
+   "acronym": "ICDM",
+   "year": 2027,
+   "official": [
+    "https://icdm2027-website.onrender.com/"
+   ]
+  }
+ ]
+}

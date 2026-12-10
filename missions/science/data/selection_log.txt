@@ -1,0 +1,40 @@
+sprint/analysis: 37401465 (2023, Circulation) The Effect of Frailty on the Efficacy and Safety of Intensive Blood Pr
+sprint/followup: 34010531 (2021, N Engl J Med) Final Report of a Trial of Intensive versus Standard Blood-Pressure Co
+sprint/meta: 37099984 (2023, Maturitas) Intensive blood pressure control for patients aged over 60: A meta-ana
+sprint/review: none
+empa_reg/analysis: 28666775 (2017, Lancet Diabetes Endocrinol) Effects of empagliflozin on the urinary albumin-to-creatinine ratio in
+empa_reg/followup: 33050931 (2020, Cardiovasc Diabetol) Empagliflozin reduced long-term HbA1c variability and cardiovascular d
+empa_reg/meta: 36716212 (2023, J Diabetes Investig) Empagliflozin is associated with lower risk of cardiovascular events a
+empa_reg/review: 31375850 (2019, Internist (Berl)) [Outcome studies on SGLT-2 inhibitors].
+dapa_hf/analysis: 32877652 (2020, Lancet) SGLT2 inhibitors in patients with heart failure with reduced ejection 
+dapa_hf/followup: 34319398 (2021, JAMA Cardiol) Extrapolating Long-term Event-Free and Overall Survival With Dapaglifl
+dapa_hf/meta: 37220172 (2023, Eur Heart J) Heart failure, peripheral artery disease, and dapagliflozin: a patient
+dapa_hf/review: 33767064 (2021, Curr Opin Nephrol Hypertens) Sodium/glucose cotransporter 2 inhibitors in chronic kidney disease an
+paradigm_hf/analysis: 39210725 (2024, JAMA Cardiol) Effects of Sacubitril/Valsartan on All-Cause Hospitalizations in Heart
+paradigm_hf/followup: 36477809 (2023, JAMA Cardiol) Associations Between New York Heart Association Classification, Object
+paradigm_hf/meta: 31997538 (2019, ESC Heart Fail) Highlights in heart failure.
+paradigm_hf/review: none
+leader/analysis: 28854085 (2017, N Engl J Med) Liraglutide and Renal Outcomes in Type 2 Diabetes.
+leader/followup: 31282028 (2019, Diabetes Obes Metab) Long-term efficacy and safety of combined insulin and glucagon-like pe
+leader/meta: 31422062 (2019, Lancet Diabetes Endocrinol) Cardiovascular, mortality, and kidney outcomes with GLP-1 receptor ago
+leader/review: 29737256 (2019, Curr Hypertens Rev) Cardiovascular Effects of Liraglutide.
+fourier/analysis: 28927706 (2017, Lancet Diabetes Endocrinol) Cardiovascular safety and efficacy of the PCSK9 inhibitor evolocumab i
+fourier/followup: 36031810 (2022, Circulation) Long-Term Evolocumab in Patients With Established Atherosclerotic Card
+fourier/meta: 30926528 (2019, Pharmacol Res) Cardiovascular events with PCSK9 inhibitors: an updated meta-analysis 
+fourier/review: 28925859 (2017, Curr Cardiol Rev) Effects of Evolocumab on Cardiovascular Events.
+jupiter/analysis: 20206456 (2010, J Am Coll Cardiol) Efficacy of rosuvastatin among men and women with moderate chronic kid
+jupiter/followup: 21298859 (2009, G Ital Cardiol (Rome)) [The JUPITER study: critical review of final results].
+jupiter/meta: 20176986 (2010, Circulation) Statins for the primary prevention of cardiovascular events in women w
+jupiter/review: 26868696 (2016, J Am Coll Cardiol) A Test in Context: High-Sensitivity C-Reactive Protein.
+aspree/analysis: 30221595 (2018, N Engl J Med) Effect of Aspirin on All-Cause Mortality in the Healthy Elderly.
+aspree/followup: 34519331 (2022, Am J Hypertens) Long-Term Blood Pressure Variability and Kidney Function in Participan
+aspree/meta: 31096304 (2019, Semin Thromb Hemost) Primary Prevention of Cardiovascular Events with Aspirin: Toward More 
+aspree/review: 32472363 (2020, Curr Cardiol Rep) Role of Aspirin for Primary Prevention in Persons with Diabetes Mellit
+select/analysis: 39181597 (2024, Lancet) Semaglutide and cardiovascular outcomes in patients with obesity and p
+select/followup: 38796653 (2024, Nat Med) Long-term kidney outcomes of semaglutide in obesity and cardiovascular
+select/meta: 40156846 (2025, Diabetes Care) Cardiovascular and Kidney Outcomes and Mortality With Long-Acting Inje
+select/review: 36050763 (2022, Cardiovasc Diabetol) Tirzepatide, a dual GIP/GLP-1 receptor co-agonist for the treatment of
+credence/analysis: 39304530 (2025, Nephrol Dial Transplant) Canagliflozin and iron metabolism in the CREDENCE trial.
+credence/followup: none
+credence/meta: 37876229 (2023, J Am Soc Nephrol) Effect of SGLT2 Inhibitors on Discontinuation of Renin-angiotensin Sys
+credence/review: 31375850 (2019, Internist (Berl)) [Outcome studies on SGLT-2 inhibitors].

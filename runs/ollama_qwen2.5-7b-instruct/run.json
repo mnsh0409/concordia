@@ -1,0 +1,29 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b-instruct",
+ "mode": "record",
+ "started": "2026-12-06T11:10:49Z",
+ "seed": 2027,
+ "rel_tol": 0.0,
+ "schema": "multilingual-geo-48",
+ "sources_sha256": "d1b7a5d4692b18ccfb10000ca95633c967597f1a68941e8deb3726ceea0ce792",
+ "stages": [
+  "read",
+  "gate",
+  "reconcile",
+  "write"
+ ],
+ "backend_config": {
+  "model": "qwen2.5:7b-instruct",
+  "think": null,
+  "num_ctx": 16384
+ },
+ "documents_read": 240,
+ "reader_errors": 0,
+ "llm": {
+  "replayed": 489,
+  "fetched": 9,
+  "failed": 0
+ },
+ "finished": "2026-12-06T11:11:27Z"
+}

@@ -1,0 +1,9 @@
+.env
+*.env
+__pycache__/
+*.pyc
+_reviews/
+paper/
+runs/doctor.json
+data/raw/
+live/

@@ -1,0 +1,32 @@
+{"entity": "sprint", "attribute": "enrollment", "value": 9361.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 26551272 or ClinicalTrials.gov"}
+{"entity": "sprint", "attribute": "followup", "value": 3.26, "step": 0.01, "rank": "normal", "source": "primary report PMID 26551272"}
+{"entity": "sprint", "attribute": "primary_hr", "value": 0.75, "step": 0.01, "rank": "normal", "source": "primary report PMID 26551272"}
+{"entity": "empa_reg", "attribute": "enrollment", "value": 7020.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 26378978 or ClinicalTrials.gov"}
+{"entity": "empa_reg", "attribute": "enrollment", "value": 7064.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 26378978 or ClinicalTrials.gov"}
+{"entity": "empa_reg", "attribute": "followup", "value": 3.1, "step": 0.1, "rank": "normal", "source": "primary report PMID 26378978"}
+{"entity": "empa_reg", "attribute": "primary_hr", "value": 0.86, "step": 0.01, "rank": "normal", "source": "primary report PMID 26378978"}
+{"entity": "dapa_hf", "attribute": "enrollment", "value": 4744.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 31535829 or ClinicalTrials.gov"}
+{"entity": "dapa_hf", "attribute": "followup", "value": 1.5166666666666666, "step": 0.008333333333333333, "rank": "normal", "source": "primary report PMID 31535829"}
+{"entity": "dapa_hf", "attribute": "primary_hr", "value": 0.74, "step": 0.01, "rank": "normal", "source": "primary report PMID 31535829"}
+{"entity": "paradigm_hf", "attribute": "enrollment", "value": 8442.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 25176015 or ClinicalTrials.gov"}
+{"entity": "paradigm_hf", "attribute": "followup", "value": 2.25, "step": 0.08333333333333333, "rank": "normal", "source": "primary report PMID 25176015"}
+{"entity": "paradigm_hf", "attribute": "primary_hr", "value": 0.8, "step": 0.01, "rank": "normal", "source": "primary report PMID 25176015"}
+{"entity": "leader", "attribute": "enrollment", "value": 9340.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 27295427 or ClinicalTrials.gov"}
+{"entity": "leader", "attribute": "enrollment", "value": 9341.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 27295427 or ClinicalTrials.gov"}
+{"entity": "leader", "attribute": "followup", "value": 3.8, "step": 0.1, "rank": "normal", "source": "primary report PMID 27295427"}
+{"entity": "leader", "attribute": "primary_hr", "value": 0.87, "step": 0.01, "rank": "normal", "source": "primary report PMID 27295427"}
+{"entity": "fourier", "attribute": "enrollment", "value": 27564.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 28304224 or ClinicalTrials.gov"}
+{"entity": "fourier", "attribute": "followup", "value": 2.2, "step": 0.1, "rank": "normal", "source": "primary report PMID 28304224"}
+{"entity": "fourier", "attribute": "primary_hr", "value": 0.85, "step": 0.01, "rank": "normal", "source": "primary report PMID 28304224"}
+{"entity": "jupiter", "attribute": "enrollment", "value": 17802.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 18997196 or ClinicalTrials.gov"}
+{"entity": "jupiter", "attribute": "followup", "value": 1.9, "step": 0.1, "rank": "normal", "source": "primary report PMID 18997196"}
+{"entity": "jupiter", "attribute": "primary_hr", "value": 0.56, "step": 0.01, "rank": "normal", "source": "primary report PMID 18997196"}
+{"entity": "aspree", "attribute": "enrollment", "value": 19114.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 30221596 or ClinicalTrials.gov"}
+{"entity": "aspree", "attribute": "followup", "value": 4.7, "step": 0.1, "rank": "normal", "source": "primary report PMID 30221596"}
+{"entity": "aspree", "attribute": "primary_hr", "value": 1.01, "step": 0.01, "rank": "normal", "source": "primary report PMID 30221596"}
+{"entity": "select", "attribute": "enrollment", "value": 17604.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 37952131 or ClinicalTrials.gov"}
+{"entity": "select", "attribute": "followup", "value": 3.3166666666666664, "step": 0.008333333333333333, "rank": "normal", "source": "primary report PMID 37952131"}
+{"entity": "select", "attribute": "primary_hr", "value": 0.8, "step": 0.01, "rank": "normal", "source": "primary report PMID 37952131"}
+{"entity": "credence", "attribute": "enrollment", "value": 4401.0, "step": 1.0, "rank": "normal", "source": "primary report PMID 30990260 or ClinicalTrials.gov"}
+{"entity": "credence", "attribute": "followup", "value": 2.62, "step": 0.01, "rank": "normal", "source": "primary report PMID 30990260"}
+{"entity": "credence", "attribute": "primary_hr", "value": 0.7, "step": 0.01, "rank": "normal", "source": "primary report PMID 30990260"}

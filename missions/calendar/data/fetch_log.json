@@ -1,0 +1,317 @@
+{
+ "retrieved": "2026-12-06T11:10:36Z",
+ "documents": 28,
+ "log": [
+  {
+   "entity": "dasfaa27",
+   "channel": "official",
+   "urls": [
+    "https://dasfaa2027.github.io/"
+   ],
+   "chars": 10069,
+   "date_mentions": 51
+  },
+  {
+   "entity": "dasfaa27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=203078&copyownerid=196506",
+   "chars": 7662,
+   "date_mentions": 8,
+   "results_seen": 1,
+   "first_results": [
+    "DASFAA 2027"
+   ]
+  },
+  {
+   "entity": "icde27",
+   "channel": "official",
+   "urls": [
+    "https://icde2027.github.io/cf-research-papers.html"
+   ],
+   "chars": 17023,
+   "date_mentions": 10
+  },
+  {
+   "entity": "icde27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/tool.search?q=ICDE%202027&year=a",
+   "chars": 0,
+   "date_mentions": 0,
+   "results_seen": 48,
+   "first_results": [
+    "ICDE 2016",
+    "ICDE 2017",
+    "ICDE 2019",
+    "ICDE 2024",
+    "ICDE 2015",
+    "ICDE 2023",
+    "ICDE 2021",
+    "ICDE 2014"
+   ]
+  },
+  {
+   "entity": "sigmod27",
+   "channel": "official",
+   "urls": [
+    "https://2027.sigmodconf.hosting.acm.org/calls_papers_important_dates.shtml"
+   ],
+   "chars": 3574,
+   "date_mentions": 56
+  },
+  {
+   "entity": "sigmod27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/tool.search?q=SIGMOD%202027&year=a",
+   "chars": 0,
+   "date_mentions": 0,
+   "results_seen": 40,
+   "first_results": [
+    "SIGMOD 2017",
+    "SIGMOD 2019",
+    "SIGMOD 2020",
+    "SIGMOD 2013",
+    "SIGMOD 2023",
+    "SIGMOD/PODS 2018",
+    "SIGMOD 2024",
+    "SIGMOD 2021"
+   ]
+  },
+  {
+   "entity": "pods27",
+   "channel": "official",
+   "urls": [
+    "https://2027.sigmodconf.hosting.acm.org/calls_papers_pods_research.shtml"
+   ],
+   "chars": 6692,
+   "date_mentions": 15
+  },
+  {
+   "entity": "pods27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/tool.search?q=PODS%202027&year=a",
+   "chars": 0,
+   "date_mentions": 0,
+   "results_seen": 30,
+   "first_results": [
+    "SIGMOD/PODS 2018",
+    "PODS 2023",
+    "PODS 2022",
+    "PODS 2021",
+    "PODS 2020",
+    "PODS 2017",
+    "PODS 2019",
+    "PODS 2012"
+   ]
+  },
+  {
+   "entity": "edbt27",
+   "channel": "official",
+   "urls": [
+    "https://edbticdt2027.github.io/contents/EDBT_CFP.html",
+    "https://edbticdt2027.github.io/contents/main.html"
+   ],
+   "chars": 14846,
+   "date_mentions": 25
+  },
+  {
+   "entity": "edbt27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/tool.search?q=EDBT%202027&year=a",
+   "chars": 0,
+   "date_mentions": 0,
+   "results_seen": 50,
+   "first_results": [
+    "EDBT 2025 PhD Workshop 2025",
+    "EDBT 2024",
+    "EDBT 2022",
+    "EDBT 2014",
+    "EDBT 2021",
+    "EDBT 2018",
+    "EDBT 2019",
+    "EDBT 2019"
+   ]
+  },
+  {
+   "entity": "cidr27",
+   "channel": "official",
+   "urls": [
+    "https://www.cidrdb.org/cidr2027/cfp.html"
+   ],
+   "chars": 5871,
+   "date_mentions": 6
+  },
+  {
+   "entity": "cidr27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/tool.search?q=CIDR%202027&year=a",
+   "chars": 0,
+   "date_mentions": 0,
+   "results_seen": 16,
+   "first_results": [
+    "CIDR 2023",
+    "CIDR 2019",
+    "CIDR 2024",
+    "CIDR 2015",
+    "CIDR 2013",
+    "CIDR 2017",
+    "CIDR 2011",
+    "CIDR 2009"
+   ]
+  },
+  {
+   "entity": "wsdm27",
+   "channel": "official",
+   "urls": [
+    "https://wsdm-conference.org/2027/cffp.html"
+   ],
+   "chars": 19395,
+   "date_mentions": 6
+  },
+  {
+   "entity": "wsdm27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=201208&copyownerid=13149",
+   "chars": 6339,
+   "date_mentions": 6,
+   "results_seen": 5,
+   "first_results": [
+    "WSDM 2017",
+    "WSDM 2019",
+    "WSDM 2018",
+    "WSDM 2020",
+    "WSDM 2027"
+   ]
+  },
+  {
+   "entity": "sigir27",
+   "channel": "official",
+   "urls": [
+    "https://sigir2027.org/pages/submit-full.html",
+    "https://sigir2027.org/"
+   ],
+   "chars": 19041,
+   "date_mentions": 8
+  },
+  {
+   "entity": "sigir27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/tool.search?q=SIGIR%202027&year=a",
+   "chars": 0,
+   "date_mentions": 0,
+   "results_seen": 60,
+   "first_results": [
+    "SIGIR 2019",
+    "SIGIR 2017",
+    "SIGIR 2014",
+    "SIGIR 2022",
+    "SIGIR 2025",
+    "SIGIR 2026",
+    "SIGIR 2024",
+    "SIGIR 2020"
+   ]
+  },
+  {
+   "entity": "ecir27",
+   "channel": "official",
+   "urls": [
+    "https://www.ecir2027.co.uk/"
+   ],
+   "chars": 4511,
+   "date_mentions": 21
+  },
+  {
+   "entity": "ecir27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/tool.search?q=ECIR%202027&year=a",
+   "chars": 0,
+   "date_mentions": 0,
+   "results_seen": 34,
+   "first_results": [
+    "ECIR 2015",
+    "ECIR 2023",
+    "ECIR 2019",
+    "ECIR 2020",
+    "ECIR 2017",
+    "ECIR 2025",
+    "ECIR 2021",
+    "ECIR 2013"
+   ]
+  },
+  {
+   "entity": "pakdd27",
+   "channel": "official",
+   "urls": [
+    "https://www.pakdd2027.org/pages/dates"
+   ],
+   "chars": 2514,
+   "date_mentions": 22
+  },
+  {
+   "entity": "pakdd27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=203483&copyownerid=13149",
+   "chars": 7384,
+   "date_mentions": 7,
+   "results_seen": 2,
+   "first_results": [
+    "PAKDD 2019",
+    "PAKDD 2027"
+   ]
+  },
+  {
+   "entity": "icdm27",
+   "channel": "official",
+   "urls": [
+    "https://icdm2027-website.onrender.com/"
+   ],
+   "chars": 1669,
+   "date_mentions": 5
+  },
+  {
+   "entity": "icdm27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=203482&copyownerid=13149",
+   "chars": 4223,
+   "date_mentions": 5,
+   "results_seen": 2,
+   "first_results": [
+    "ICDM 2020",
+    "ICDM 2027"
+   ]
+  },
+  {
+   "entity": "icdt27",
+   "channel": "official",
+   "urls": [
+    "https://edbticdt2027.github.io/contents/ICDT_CFP.html"
+   ],
+   "chars": 11221,
+   "date_mentions": 8
+  },
+  {
+   "entity": "icdt27",
+   "channel": "wikicfp",
+   "url": "http://www.wikicfp.com/cfp/servlet/tool.search?q=ICDT%202027&year=a",
+   "chars": 0,
+   "date_mentions": 0,
+   "results_seen": 32,
+   "first_results": [
+    "ICDT 2027",
+    "ICDT 2025",
+    "ICDT 2024",
+    "ICDT 2023",
+    "ICDT 2021",
+    "ICDT/EDBT 2016",
+    "ICDT 2014",
+    "EDBT/ICDT Tutorials 2014"
+   ],
+   "rejected_other_conference": [
+    {
+     "label": "ICDT 2027",
+     "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204118&copyownerid=83510",
+     "title": "ICDT 2027: The Twenty-Second International Conference on Digital Telecommunications"
+    }
+   ]
+  }
+ ]
+}

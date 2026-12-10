@@ -1,0 +1,914 @@
+{
+ "everest": {
+  "qid": "Q513",
+  "title": "Mount Everest",
+  "type": "mountain",
+  "sitelinks": {
+   "en": "Mount Everest",
+   "zh": "珠穆朗瑪峰",
+   "ja": "エベレスト",
+   "de": "Mount Everest",
+   "fr": "Everest"
+  },
+  "labels": {
+   "en": "Mount Everest",
+   "zh": "珠穆朗瑪峰",
+   "ja": "エベレスト",
+   "de": "Mount Everest",
+   "fr": "Everest"
+  }
+ },
+ "k2": {
+  "qid": "Q43512",
+  "title": "K2",
+  "type": "mountain",
+  "sitelinks": {
+   "en": "K2",
+   "zh": "喬戈里峰",
+   "ja": "K2",
+   "de": "K2",
+   "fr": "K2"
+  },
+  "labels": {
+   "en": "K2",
+   "zh": "喬戈里峰",
+   "ja": "K2",
+   "de": "K2",
+   "fr": "K2"
+  }
+ },
+ "kangchenjunga": {
+  "qid": "Q82019",
+  "title": "Kangchenjunga",
+  "type": "mountain",
+  "sitelinks": {
+   "en": "Kangchenjunga",
+   "zh": "干城章嘉峰",
+   "ja": "カンチェンジュンガ",
+   "de": "Kangchendzönga",
+   "fr": "Kangchenjunga"
+  },
+  "labels": {
+   "en": "Kanchenjunga",
+   "zh": "干城章嘉峰",
+   "ja": "カンチェンジュンガ",
+   "de": "Kangchendzönga",
+   "fr": "Kangchenjunga"
+  }
+ },
+ "mont_blanc": {
+  "qid": "Q583",
+  "title": "Mont Blanc",
+  "type": "mountain",
+  "sitelinks": {
+   "en": "Mont Blanc",
+   "zh": "勃朗峰",
+   "ja": "モンブラン",
+   "de": "Mont Blanc",
+   "fr": "Mont Blanc"
+  },
+  "labels": {
+   "en": "Mont Blanc",
+   "zh": "勃朗峰",
+   "ja": "モンブラン",
+   "de": "Mont Blanc",
+   "fr": "mont Blanc"
+  }
+ },
+ "kilimanjaro": {
+  "qid": "Q7296",
+  "title": "Mount Kilimanjaro",
+  "type": "mountain",
+  "sitelinks": {
+   "en": "Mount Kilimanjaro",
+   "zh": "乞力马扎罗山",
+   "ja": "キリマンジャロ",
+   "de": "Kilimandscharo",
+   "fr": "Kilimandjaro"
+  },
+  "labels": {
+   "en": "Mount Kilimanjaro",
+   "zh": "乞力马扎罗山",
+   "ja": "キリマンジャロ",
+   "de": "Kilimandscharo",
+   "fr": "Kilimandjaro"
+  }
+ },
+ "denali": {
+  "qid": "Q130018",
+  "title": "Denali",
+  "type": "mountain",
+  "sitelinks": {
+   "en": "Denali",
+   "zh": "麦金利山",
+   "ja": "デナリ",
+   "de": "Denali",
+   "fr": "Mont McKinley"
+  },
+  "labels": {
+   "en": "Denali",
+   "zh": "丹奈利峰",
+   "ja": "デナリ",
+   "de": "Denali",
+   "fr": "Denali"
+  }
+ },
+ "aconcagua": {
+  "qid": "Q39739",
+  "title": "Aconcagua",
+  "type": "mountain",
+  "sitelinks": {
+   "en": "Aconcagua",
+   "zh": "阿空加瓜山",
+   "ja": "アコンカグア",
+   "de": "Aconcagua",
+   "fr": "Aconcagua"
+  },
+  "labels": {
+   "en": "Aconcagua",
+   "zh": "阿空加瓜山",
+   "ja": "アコンカグア",
+   "de": "Aconcagua",
+   "fr": null
+  }
+ },
+ "fuji": {
+  "qid": "Q39231",
+  "title": "Mount Fuji",
+  "type": "mountain",
+  "sitelinks": {
+   "en": "Mount Fuji",
+   "zh": "富士山",
+   "ja": "富士山",
+   "de": "Fuji (Vulkan)",
+   "fr": "Mont Fuji"
+  },
+  "labels": {
+   "en": "Mount Fuji",
+   "zh": "富士山",
+   "ja": "富士山",
+   "de": "Fuji",
+   "fr": "mont Fuji"
+  }
+ },
+ "matterhorn": {
+  "qid": "Q1374",
+  "title": "Matterhorn",
+  "type": "mountain",
+  "sitelinks": {
+   "en": "Matterhorn",
+   "zh": "马特峰",
+   "ja": "マッターホルン",
+   "de": "Matterhorn",
+   "fr": "Cervin"
+  },
+  "labels": {
+   "en": "Matterhorn",
+   "zh": "马特峰",
+   "ja": "マッターホルン",
+   "de": "Matterhorn",
+   "fr": "Cervin"
+  }
+ },
+ "elbrus": {
+  "qid": "Q43105",
+  "title": "Mount Elbrus",
+  "type": "mountain",
+  "sitelinks": {
+   "en": "Mount Elbrus",
+   "zh": "厄尔布鲁士山",
+   "ja": "エルブルス山",
+   "de": "Elbrus",
+   "fr": "Elbrouz"
+  },
+  "labels": {
+   "en": "Mount Elbrus",
+   "zh": "厄尔布鲁士山",
+   "ja": "エルブルス山",
+   "de": "Elbrus",
+   "fr": "Elbrouz"
+  }
+ },
+ "nile": {
+  "qid": "Q3392",
+  "title": "Nile",
+  "type": "river",
+  "sitelinks": {
+   "en": "Nile",
+   "zh": "尼罗河",
+   "ja": "ナイル川",
+   "de": "Nil",
+   "fr": "Nil"
+  },
+  "labels": {
+   "en": "Nile",
+   "zh": "尼罗河",
+   "ja": "ナイル川",
+   "de": "Nil",
+   "fr": "Nil"
+  }
+ },
+ "amazon": {
+  "qid": "Q3783",
+  "title": "Amazon River",
+  "type": "river",
+  "sitelinks": {
+   "en": "Amazon River",
+   "zh": "亚马逊河",
+   "ja": "アマゾン川",
+   "de": "Amazonas",
+   "fr": "Amazone (fleuve)"
+  },
+  "labels": {
+   "en": "Amazon River",
+   "zh": "亚马孙河",
+   "ja": "アマゾン川",
+   "de": "Amazonas",
+   "fr": "Amazone"
+  }
+ },
+ "yangtze": {
+  "qid": "Q5413",
+  "title": "Yangtze",
+  "type": "river",
+  "sitelinks": {
+   "en": "Yangtze",
+   "zh": "长江",
+   "ja": "長江",
+   "de": "Jangtsekiang",
+   "fr": "Yangtsé"
+  },
+  "labels": {
+   "en": "Yangtze River",
+   "zh": "長江",
+   "ja": "長江",
+   "de": "Jangtsekiang",
+   "fr": "Yangzi Jiang"
+  }
+ },
+ "mississippi": {
+  "qid": "Q1497",
+  "title": "Mississippi River",
+  "type": "river",
+  "sitelinks": {
+   "en": "Mississippi River",
+   "zh": "密西西比河",
+   "ja": "ミシシッピ川",
+   "de": "Mississippi River",
+   "fr": "Mississippi (fleuve)"
+  },
+  "labels": {
+   "en": "Mississippi River",
+   "zh": "密西西比河",
+   "ja": "ミシシッピ川",
+   "de": "Mississippi",
+   "fr": "Mississippi"
+  }
+ },
+ "danube": {
+  "qid": "Q1653",
+  "title": "Danube",
+  "type": "river",
+  "sitelinks": {
+   "en": "Danube",
+   "zh": "多瑙河",
+   "ja": "ドナウ川",
+   "de": "Donau",
+   "fr": "Danube"
+  },
+  "labels": {
+   "en": "Danube",
+   "zh": "多瑙河",
+   "ja": "ドナウ川",
+   "de": "Donau",
+   "fr": "Danube"
+  }
+ },
+ "rhine": {
+  "qid": "Q584",
+  "title": "Rhine",
+  "type": "river",
+  "sitelinks": {
+   "en": "Rhine",
+   "zh": "莱茵河",
+   "ja": "ライン川",
+   "de": "Rhein",
+   "fr": "Rhin"
+  },
+  "labels": {
+   "en": "Rhine",
+   "zh": "莱茵河",
+   "ja": "ライン川",
+   "de": "Rhein",
+   "fr": "Rhin"
+  }
+ },
+ "mekong": {
+  "qid": "Q41179",
+  "title": "Mekong",
+  "type": "river",
+  "sitelinks": {
+   "en": "Mekong",
+   "zh": "湄公河",
+   "ja": "メコン川",
+   "de": "Mekong",
+   "fr": "Mékong"
+  },
+  "labels": {
+   "en": "Mekong River",
+   "zh": "湄公河",
+   "ja": "メコン川",
+   "de": "Mekong",
+   "fr": "Mékong"
+  }
+ },
+ "yellow_river": {
+  "qid": "Q7355",
+  "title": "Yellow River",
+  "type": "river",
+  "sitelinks": {
+   "en": "Yellow River",
+   "zh": "黄河",
+   "ja": "黄河",
+   "de": "Gelber Fluss",
+   "fr": "Fleuve Jaune"
+  },
+  "labels": {
+   "en": "Yellow River",
+   "zh": "黃河",
+   "ja": "黄河",
+   "de": "Gelber Fluss",
+   "fr": "fleuve Jaune"
+  }
+ },
+ "volga": {
+  "qid": "Q626",
+  "title": "Volga",
+  "type": "river",
+  "sitelinks": {
+   "en": "Volga",
+   "zh": "伏尔加河",
+   "ja": "ヴォルガ川",
+   "de": "Wolga",
+   "fr": "Volga"
+  },
+  "labels": {
+   "en": "Volga",
+   "zh": "伏尔加河",
+   "ja": "ヴォルガ川",
+   "de": "Wolga",
+   "fr": "Volga"
+  }
+ },
+ "ganges": {
+  "qid": "Q5089",
+  "title": "Ganges",
+  "type": "river",
+  "sitelinks": {
+   "en": "Ganges",
+   "zh": "恒河",
+   "ja": "ガンジス川",
+   "de": "Ganges",
+   "fr": "Gange"
+  },
+  "labels": {
+   "en": "Ganges",
+   "zh": "恒河",
+   "ja": "ガンジス川",
+   "de": "Ganges",
+   "fr": "Gange"
+  }
+ },
+ "baikal": {
+  "qid": "Q5513",
+  "title": "Lake Baikal",
+  "type": "lake",
+  "sitelinks": {
+   "en": "Lake Baikal",
+   "zh": "贝加尔湖",
+   "ja": "バイカル湖",
+   "de": "Baikalsee",
+   "fr": "Lac Baïkal"
+  },
+  "labels": {
+   "en": "Lake Baikal",
+   "zh": "贝加尔湖",
+   "ja": "バイカル湖",
+   "de": "Baikalsee",
+   "fr": "lac Baïkal"
+  }
+ },
+ "titicaca": {
+  "qid": "Q35342",
+  "title": "Lake Titicaca",
+  "type": "lake",
+  "sitelinks": {
+   "en": "Lake Titicaca",
+   "zh": "的的喀喀湖",
+   "ja": "チチカカ湖",
+   "de": "Titicacasee",
+   "fr": "Lac Titicaca"
+  },
+  "labels": {
+   "en": "Titicaca",
+   "zh": "的的喀喀湖",
+   "ja": "チチカカ湖",
+   "de": "Titicacasee",
+   "fr": "lac Titicaca"
+  }
+ },
+ "victoria": {
+  "qid": "Q5505",
+  "title": "Lake Victoria",
+  "type": "lake",
+  "sitelinks": {
+   "en": "Lake Victoria",
+   "zh": "維多利亞湖",
+   "ja": "ヴィクトリア湖",
+   "de": "Victoriasee",
+   "fr": "Lac Victoria"
+  },
+  "labels": {
+   "en": "Lake Victoria",
+   "zh": "維多利亞湖",
+   "ja": "ヴィクトリア湖",
+   "de": "Victoriasee",
+   "fr": "lac Victoria"
+  }
+ },
+ "superior": {
+  "qid": "Q1066",
+  "title": "Lake Superior",
+  "type": "lake",
+  "sitelinks": {
+   "en": "Lake Superior",
+   "zh": "苏必利尔湖",
+   "ja": "スペリオル湖",
+   "de": "Oberer See",
+   "fr": "Lac Supérieur"
+  },
+  "labels": {
+   "en": "Lake Superior",
+   "zh": "苏必利尔湖",
+   "ja": "スペリオル湖",
+   "de": "Oberer See",
+   "fr": "lac Supérieur"
+  }
+ },
+ "tanganyika": {
+  "qid": "Q5511",
+  "title": "Lake Tanganyika",
+  "type": "lake",
+  "sitelinks": {
+   "en": "Lake Tanganyika",
+   "zh": "坦干依喀湖",
+   "ja": "タンガニーカ湖",
+   "de": "Tanganjikasee",
+   "fr": "Lac Tanganyika"
+  },
+  "labels": {
+   "en": "Lake Tanganyika",
+   "zh": "坦干依喀湖",
+   "ja": "タンガニーカ湖",
+   "de": "Tanganjikasee",
+   "fr": "lac Tanganyika"
+  }
+ },
+ "geneva": {
+  "qid": "Q6403",
+  "title": "Lake Geneva",
+  "type": "lake",
+  "sitelinks": {
+   "en": "Lake Geneva",
+   "zh": "萊芒湖",
+   "ja": "レマン湖",
+   "de": "Genfersee",
+   "fr": "Léman"
+  },
+  "labels": {
+   "en": "Lake Geneva",
+   "zh": "萊芒湖",
+   "ja": "レマン湖",
+   "de": "Genfersee",
+   "fr": "Léman"
+  }
+ },
+ "biwa": {
+  "qid": "Q200239",
+  "title": "Lake Biwa",
+  "type": "lake",
+  "sitelinks": {
+   "en": "Lake Biwa",
+   "zh": "琵琶湖",
+   "ja": "琵琶湖",
+   "de": "Biwa-See",
+   "fr": "Lac Biwa"
+  },
+  "labels": {
+   "en": "Lake Biwa",
+   "zh": "琵琶湖",
+   "ja": "琵琶湖",
+   "de": "Biwa-See",
+   "fr": "lac Biwa"
+  }
+ },
+ "qinghai": {
+  "qid": "Q201294",
+  "title": "Qinghai Lake",
+  "type": "lake",
+  "sitelinks": {
+   "en": "Qinghai Lake",
+   "zh": "青海湖",
+   "ja": "青海湖",
+   "de": "Qinghai-See",
+   "fr": "Lac Qinghai"
+  },
+  "labels": {
+   "en": "Qinghai Lake",
+   "zh": "青海湖",
+   "ja": "青海湖",
+   "de": "Qinghai-See",
+   "fr": "lac Qinghai"
+  }
+ },
+ "tahoe": {
+  "qid": "Q169962",
+  "title": "Lake Tahoe",
+  "type": "lake",
+  "sitelinks": {
+   "en": "Lake Tahoe",
+   "zh": "太浩湖",
+   "ja": "タホ湖",
+   "de": "Lake Tahoe",
+   "fr": "Lac Tahoe"
+  },
+  "labels": {
+   "en": "Lake Tahoe",
+   "zh": "太浩湖",
+   "ja": "タホ湖",
+   "de": "Lake Tahoe",
+   "fr": "lac Tahoe"
+  }
+ },
+ "constance": {
+  "qid": "Q4127",
+  "title": "Lake Constance",
+  "type": "lake",
+  "sitelinks": {
+   "en": "Lake Constance",
+   "zh": "博登湖",
+   "ja": "ボーデン湖",
+   "de": "Bodensee",
+   "fr": "Lac de Constance"
+  },
+  "labels": {
+   "en": "Lake Constance",
+   "zh": "博登湖",
+   "ja": "ボーデン湖",
+   "de": "Bodensee",
+   "fr": "lac de Constance"
+  }
+ },
+ "tokyo": {
+  "qid": "Q1490",
+  "title": "Tokyo",
+  "type": "city",
+  "sitelinks": {
+   "en": "Tokyo",
+   "zh": "東京都",
+   "ja": "東京都",
+   "de": "Präfektur Tokio",
+   "fr": "Tokyo"
+  },
+  "labels": {
+   "en": "Tokyo",
+   "zh": "東京都",
+   "ja": "東京都",
+   "de": "Tokio",
+   "fr": "Tokyo"
+  }
+ },
+ "paris": {
+  "qid": "Q90",
+  "title": "Paris",
+  "type": "city",
+  "sitelinks": {
+   "en": "Paris",
+   "zh": "巴黎",
+   "ja": "パリ",
+   "de": "Paris",
+   "fr": "Paris"
+  },
+  "labels": {
+   "en": "Paris",
+   "zh": "巴黎",
+   "ja": "パリ",
+   "de": "Paris",
+   "fr": "Paris"
+  }
+ },
+ "berlin": {
+  "qid": "Q64",
+  "title": "Berlin",
+  "type": "city",
+  "sitelinks": {
+   "en": "Berlin",
+   "zh": "柏林",
+   "ja": "ベルリン",
+   "de": "Berlin",
+   "fr": "Berlin"
+  },
+  "labels": {
+   "en": "Berlin",
+   "zh": "柏林",
+   "ja": "ベルリン",
+   "de": "Berlin",
+   "fr": "Berlin"
+  }
+ },
+ "hong_kong": {
+  "qid": "Q8646",
+  "title": "Hong Kong",
+  "type": "city",
+  "sitelinks": {
+   "en": "Hong Kong",
+   "zh": "香港",
+   "ja": "香港",
+   "de": "Hongkong",
+   "fr": "Hong Kong"
+  },
+  "labels": {
+   "en": "Hong Kong",
+   "zh": "香港",
+   "ja": "香港",
+   "de": "Hongkong",
+   "fr": "Hong Kong"
+  }
+ },
+ "taipei": {
+  "qid": "Q1867",
+  "title": "Taipei",
+  "type": "city",
+  "sitelinks": {
+   "en": "Taipei",
+   "zh": "臺北市",
+   "ja": "台北市",
+   "de": "Taipeh",
+   "fr": "Taipei"
+  },
+  "labels": {
+   "en": "Taipei",
+   "zh": "臺北市",
+   "ja": "台北市",
+   "de": "Taipeh",
+   "fr": "Taipei"
+  }
+ },
+ "shanghai": {
+  "qid": "Q8686",
+  "title": "Shanghai",
+  "type": "city",
+  "sitelinks": {
+   "en": "Shanghai",
+   "zh": "上海市",
+   "ja": "上海市",
+   "de": "Shanghai",
+   "fr": "Shanghai"
+  },
+  "labels": {
+   "en": "Shanghai",
+   "zh": "上海市",
+   "ja": "上海市",
+   "de": "Shanghai",
+   "fr": "Shanghaï"
+  }
+ },
+ "new_york": {
+  "qid": "Q60",
+  "title": "New York City",
+  "type": "city",
+  "sitelinks": {
+   "en": "New York City",
+   "zh": "纽约",
+   "ja": "ニューヨーク",
+   "de": "New York City",
+   "fr": "New York"
+  },
+  "labels": {
+   "en": "New York City",
+   "zh": "纽约",
+   "ja": "ニューヨーク",
+   "de": "New York City",
+   "fr": "New York"
+  }
+ },
+ "kyoto": {
+  "qid": "Q34600",
+  "title": "Kyoto",
+  "type": "city",
+  "sitelinks": {
+   "en": "Kyoto",
+   "zh": "京都市",
+   "ja": "京都市",
+   "de": "Kyōto",
+   "fr": "Kyoto"
+  },
+  "labels": {
+   "en": "Kyoto",
+   "zh": "京都市",
+   "ja": "京都市",
+   "de": "Kyōto",
+   "fr": "Kyoto"
+  }
+ },
+ "munich": {
+  "qid": "Q1726",
+  "title": "Munich",
+  "type": "city",
+  "sitelinks": {
+   "en": "Munich",
+   "zh": "慕尼黑",
+   "ja": "ミュンヘン",
+   "de": "München",
+   "fr": "Munich"
+  },
+  "labels": {
+   "en": "Munich",
+   "zh": "慕尼黑",
+   "ja": "ミュンヘン",
+   "de": "München",
+   "fr": "Munich"
+  }
+ },
+ "lyon": {
+  "qid": "Q456",
+  "title": "Lyon",
+  "type": "city",
+  "sitelinks": {
+   "en": "Lyon",
+   "zh": "里昂",
+   "ja": "リヨン",
+   "de": "Lyon",
+   "fr": "Lyon"
+  },
+  "labels": {
+   "en": "Lyon",
+   "zh": "里昂",
+   "ja": "リヨン",
+   "de": "Lyon",
+   "fr": "Lyon"
+  }
+ },
+ "burj_khalifa": {
+  "qid": "Q12495",
+  "title": "Burj Khalifa",
+  "type": "building",
+  "sitelinks": {
+   "en": "Burj Khalifa",
+   "zh": "哈利法塔",
+   "ja": "ブルジュ・ハリファ",
+   "de": "Burj Khalifa",
+   "fr": "Burj Khalifa"
+  },
+  "labels": {
+   "en": "Burj Khalifa",
+   "zh": "哈利法塔",
+   "ja": "ブルジュ・ハリーファ",
+   "de": "Burj Khalifa",
+   "fr": "Burj Khalifa"
+  }
+ },
+ "taipei_101": {
+  "qid": "Q83101",
+  "title": "Taipei 101",
+  "type": "building",
+  "sitelinks": {
+   "en": "Taipei 101",
+   "zh": "台北101",
+   "ja": "台北101",
+   "de": "Taipei 101",
+   "fr": "Taipei 101"
+  },
+  "labels": {
+   "en": "Taipei 101",
+   "zh": "台北101",
+   "ja": "台北101",
+   "de": "Taipei 101",
+   "fr": "Taipei 101"
+  }
+ },
+ "shanghai_tower": {
+  "qid": "Q18547",
+  "title": "Shanghai Tower",
+  "type": "building",
+  "sitelinks": {
+   "en": "Shanghai Tower",
+   "zh": "上海中心大厦",
+   "ja": "上海中心",
+   "de": "Shanghai Tower",
+   "fr": "Tour Shanghai"
+  },
+  "labels": {
+   "en": "Shanghai Tower",
+   "zh": "上海中心大厦",
+   "ja": "上海中心",
+   "de": "Shanghai Tower",
+   "fr": "Shanghai Tower"
+  }
+ },
+ "skytree": {
+  "qid": "Q57965",
+  "title": "Tokyo Skytree",
+  "type": "building",
+  "sitelinks": {
+   "en": "Tokyo Skytree",
+   "zh": "東京晴空塔",
+   "ja": "東京スカイツリー",
+   "de": "Tokyo Skytree",
+   "fr": "Tokyo Skytree"
+  },
+  "labels": {
+   "en": "Tokyo Skytree",
+   "zh": "東京晴空塔",
+   "ja": "東京スカイツリー",
+   "de": "Tokyo Skytree",
+   "fr": "Tokyo Skytree"
+  }
+ },
+ "eiffel": {
+  "qid": "Q243",
+  "title": "Eiffel Tower",
+  "type": "building",
+  "sitelinks": {
+   "en": "Eiffel Tower",
+   "zh": "艾菲爾鐵塔",
+   "ja": "エッフェル塔",
+   "de": "Eiffelturm",
+   "fr": "Tour Eiffel"
+  },
+  "labels": {
+   "en": "Eiffel Tower",
+   "zh": "埃菲尔铁塔",
+   "ja": "エッフェル塔",
+   "de": "Eiffelturm",
+   "fr": "tour Eiffel"
+  }
+ },
+ "empire_state": {
+  "qid": "Q9188",
+  "title": "Empire State Building",
+  "type": "building",
+  "sitelinks": {
+   "en": "Empire State Building",
+   "zh": "帝国大厦",
+   "ja": "エンパイア・ステート・ビルディング",
+   "de": "Empire State Building",
+   "fr": "Empire State Building"
+  },
+  "labels": {
+   "en": "Empire State Building",
+   "zh": "帝國大廈",
+   "ja": "エンパイア・ステート・ビルディング",
+   "de": "Empire State Building",
+   "fr": "Empire State Building"
+  }
+ },
+ "petronas": {
+  "qid": "Q83063",
+  "title": "Petronas Towers",
+  "type": "building",
+  "sitelinks": {
+   "en": "Petronas Towers",
+   "zh": "雙峰塔",
+   "ja": "ペトロナスツインタワー",
+   "de": "Petronas Towers",
+   "fr": "Tours Petronas"
+  },
+  "labels": {
+   "en": "Petronas Towers",
+   "zh": "雙峰塔",
+   "ja": "ペトロナスツインタワー",
+   "de": "Petronas Towers",
+   "fr": "tours Petronas"
+  }
+ },
+ "one_wtc": {
+  "qid": "Q11245",
+  "title": "One World Trade Center",
+  "type": "building",
+  "sitelinks": {
+   "en": "One World Trade Center",
+   "zh": "世界貿易中心一號大樓",
+   "ja": "ワン・ワールド・トレード・センター",
+   "de": "One World Trade Center",
+   "fr": "One World Trade Center"
+  },
+  "labels": {
+   "en": "One World Trade Center",
+   "zh": "世界貿易中心一號大樓",
+   "ja": "ワン・ワールド・トレード・センター",
+   "de": "One World Trade Center",
+   "fr": "One World Trade Center"
+  }
+ }
+}

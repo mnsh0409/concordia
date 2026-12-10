@@ -1,0 +1,1111 @@
+{
+ "gate": {
+  "claims": 141,
+  "accepted": 134,
+  "rejected": {
+   "quote_not_in_source": 6,
+   "unparseable": 1
+  },
+  "quote_match": {
+   "exact": 111,
+   "fuzzy": 23
+  },
+  "by_lang": {
+   "official": {
+    "claims": 68,
+    "accepted": 67,
+    "rejected": {
+     "unparseable": 1
+    },
+    "conflict_events": 4,
+    "fuzzy_quotes": 0
+   },
+   "ccfddl": {
+    "claims": 54,
+    "accepted": 50,
+    "rejected": {
+     "quote_not_in_source": 4
+    },
+    "conflict_events": 5,
+    "fuzzy_quotes": 23
+   },
+   "wikicfp": {
+    "claims": 19,
+    "accepted": 17,
+    "rejected": {
+     "quote_not_in_source": 2
+    },
+    "conflict_events": 1,
+    "fuzzy_quotes": 0
+   }
+  },
+  "groups": {
+   "single": 33,
+   "consensus": 37,
+   "conflict": 8
+  },
+  "conflict_types": {
+   "definition": 7,
+   "survey_or_date": 1
+  },
+  "reconciled_without_preference": 2,
+  "clusters_dropped": 0,
+  "denial_flags": {
+   "dc:dc_notification_camera": 2
+  }
+ },
+ "accuracy": {
+  "pairs": 67,
+  "policies": {
+   "lww": {
+    "correct": 62.833,
+    "wrong": 4.167
+   },
+   "fww": {
+    "correct": 62.833,
+    "wrong": 4.167
+   },
+   "vote": {
+    "correct": 62,
+    "wrong": 1,
+    "flagged_ok": 4
+   },
+   "concordia": {
+    "correct": 64,
+    "wrong": 1,
+    "wrong_contested": 1,
+    "flagged_ok": 1
+   },
+   "any_accepted": {
+    "correct": 66,
+    "wrong": 1
+   }
+  },
+  "per_pair": [
+   {
+    "entity": "cidr27",
+    "attribute": "camera_ready",
+    "version": null,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20791.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "cidr27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20842.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "cidr27",
+    "attribute": "notification",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20732.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "cidr27",
+    "attribute": "paper_deadline",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20669.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "dasfaa27",
+    "attribute": "camera_ready",
+    "version": null,
+    "channels": [
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20869.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "dasfaa27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20965.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "dasfaa27",
+    "attribute": "notification",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20843.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "dasfaa27",
+    "attribute": "paper_deadline",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20782.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "ecir27",
+    "attribute": "abstract_deadline",
+    "version": null,
+    "channels": [
+     "ccfddl"
+    ],
+    "reference": [
+     20717.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "ecir27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20898.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "ecir27",
+    "attribute": "notification",
+    "version": null,
+    "channels": [
+     "ccfddl"
+    ],
+    "reference": [
+     20794.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "ecir27",
+    "attribute": "paper_deadline",
+    "version": null,
+    "channels": [
+     "ccfddl"
+    ],
+    "reference": [
+     20731.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "edbt27",
+    "attribute": "camera_ready",
+    "version": 1,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20614.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "edbt27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20914.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "edbt27",
+    "attribute": "notification",
+    "version": 1,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20547.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "edbt27",
+    "attribute": "notification",
+    "version": 3,
+    "channels": [
+     "ccfddl"
+    ],
+    "reference": [
+     20792.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "wrong",
+    "concordia": "wrong"
+   },
+   {
+    "entity": "edbt27",
+    "attribute": "paper_deadline",
+    "version": 1,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20488.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "edbt27",
+    "attribute": "paper_deadline",
+    "version": 2,
+    "channels": [
+     "ccfddl"
+    ],
+    "reference": [
+     20614.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "edbt27",
+    "attribute": "paper_deadline",
+    "version": 3,
+    "channels": [
+     "ccfddl"
+    ],
+    "reference": [
+     20733.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icde27",
+    "attribute": "camera_ready",
+    "version": 1,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20736.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icde27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20955.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icde27",
+    "attribute": "notification",
+    "version": 1,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20706.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icde27",
+    "attribute": "notification",
+    "version": 2,
+    "channels": [
+     "ccfddl"
+    ],
+    "reference": [
+     20859.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icde27",
+    "attribute": "paper_deadline",
+    "version": 1,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20615.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icde27",
+    "attribute": "paper_deadline",
+    "version": 2,
+    "channels": [
+     "ccfddl"
+    ],
+    "reference": [
+     20768.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icdm27",
+    "attribute": "camera_ready",
+    "version": null,
+    "channels": [
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     21070.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icdm27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     21137.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icdm27",
+    "attribute": "notification",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     21046.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icdm27",
+    "attribute": "paper_deadline",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20975.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icdt27",
+    "attribute": "abstract_deadline",
+    "version": 1,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20515.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icdt27",
+    "attribute": "abstract_deadline",
+    "version": 2,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20699.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icdt27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20914.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icdt27",
+    "attribute": "notification",
+    "version": 1,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20605.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icdt27",
+    "attribute": "notification",
+    "version": 2,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20788.0
+    ],
+    "lww_correct_share": 0.5,
+    "vote": "flagged_ok",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "icdt27",
+    "attribute": "paper_deadline",
+    "version": 1,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20522.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "icdt27",
+    "attribute": "paper_deadline",
+    "version": 2,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20706.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "pakdd27",
+    "attribute": "camera_ready",
+    "version": null,
+    "channels": [
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20896.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "pakdd27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20998.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "pakdd27",
+    "attribute": "notification",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20875.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "pakdd27",
+    "attribute": "paper_deadline",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20791.0
+    ],
+    "lww_correct_share": 0.6667,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "pods27",
+    "attribute": "abstract_deadline",
+    "version": 1,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20596.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "pods27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20982.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "pods27",
+    "attribute": "notification",
+    "version": 1,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20676.0
+    ],
+    "lww_correct_share": 0.5,
+    "vote": "flagged_ok",
+    "concordia": "flagged_ok"
+   },
+   {
+    "entity": "pods27",
+    "attribute": "notification",
+    "version": 2,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20857.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "pods27",
+    "attribute": "paper_deadline",
+    "version": 1,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20603.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigir27",
+    "attribute": "abstract_deadline",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20832.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigir27",
+    "attribute": "camera_ready",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20938.0
+    ],
+    "lww_correct_share": 0.5,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigir27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     21018.0
+    ],
+    "lww_correct_share": 0.5,
+    "vote": "flagged_ok",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigir27",
+    "attribute": "notification",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20913.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigir27",
+    "attribute": "paper_deadline",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20839.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "abstract_deadline",
+    "version": 1,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20463.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "abstract_deadline",
+    "version": 2,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20553.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "abstract_deadline",
+    "version": 3,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20644.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "abstract_deadline",
+    "version": 4,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20736.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20982.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "notification",
+    "version": 1,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20562.0
+    ],
+    "lww_correct_share": 0.5,
+    "vote": "flagged_ok",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "notification",
+    "version": 2,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20653.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "notification",
+    "version": 3,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20745.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "notification",
+    "version": 4,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20837.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "paper_deadline",
+    "version": 1,
+    "channels": [
+     "ccfddl",
+     "official"
+    ],
+    "reference": [
+     20470.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "paper_deadline",
+    "version": 2,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20560.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "paper_deadline",
+    "version": 3,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20651.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "sigmod27",
+    "attribute": "paper_deadline",
+    "version": 4,
+    "channels": [
+     "official"
+    ],
+    "reference": [
+     20743.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "wsdm27",
+    "attribute": "abstract_deadline",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20682.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "wsdm27",
+    "attribute": "conference_start",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20864.0
+    ],
+    "lww_correct_share": 0.6667,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "wsdm27",
+    "attribute": "notification",
+    "version": null,
+    "channels": [
+     "ccfddl",
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20759.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "wsdm27",
+    "attribute": "paper_deadline",
+    "version": null,
+    "channels": [
+     "official",
+     "wikicfp"
+    ],
+    "reference": [
+     20689.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   }
+  ]
+ },
+ "deliverables": {
+  "append_only": {
+   "sentences": 25,
+   "numbers": 72,
+   "unsupported": 4,
+   "supported": 68,
+   "facts_multi_with_correct": 8
+  },
+  "concordia": {
+   "sentences": 27,
+   "numbers": 76,
+   "supported": 73,
+   "unsupported": 3,
+   "facts_single_correct": 6,
+   "facts_multi_with_correct": 2
+  },
+  "lww": {
+   "sentences": 26,
+   "numbers": 40,
+   "unsupported": 1,
+   "supported": 39,
+   "facts_single_correct": 8,
+   "facts_single_wrong": 1
+  },
+  "vote": {
+   "sentences": 15,
+   "numbers": 68,
+   "supported": 68,
+   "facts_single_correct": 6,
+   "facts_multi_with_correct": 1
+  }
+ }
+}

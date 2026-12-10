@@ -1,0 +1,26 @@
+{
+ "backend": "openai",
+ "model": "gpt-4o-mini-2024-07-18",
+ "mode": "record",
+ "started": "2026-12-06T08:18:03Z",
+ "seed": 2027,
+ "rel_tol": 0.0,
+ "schema": "trial-figures-10",
+ "sources_sha256": "48bf5982c6d91bf660621aaad7b84525096aae645e3dcb8e38f56db110ee236b",
+ "stages": [
+  "gate",
+  "reconcile",
+  "write"
+ ],
+ "backend_config": {
+  "model": "gpt-4o-mini-2024-07-18"
+ },
+ "documents_read": 37,
+ "reader_errors": 0,
+ "llm": {
+  "replayed": 56,
+  "fetched": 9,
+  "failed": 0
+ },
+ "finished": "2026-12-06T08:18:09Z"
+}

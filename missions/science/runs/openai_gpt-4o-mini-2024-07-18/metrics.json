@@ -1,0 +1,616 @@
+{
+ "gate": {
+  "claims": 87,
+  "accepted": 81,
+  "rejected": {
+   "figure_not_in_quote": 2,
+   "quote_not_in_source": 3,
+   "out_of_domain": 1
+  },
+  "quote_match": {
+   "exact": 60,
+   "fuzzy": 19,
+   "pieces": 1,
+   "abridged": 1
+  },
+  "by_lang": {
+   "analysis": {
+    "claims": 28,
+    "accepted": 26,
+    "rejected": {
+     "quote_not_in_source": 2
+    },
+    "conflict_events": 9,
+    "fuzzy_quotes": 8
+   },
+   "followup": {
+    "claims": 23,
+    "accepted": 21,
+    "rejected": {
+     "figure_not_in_quote": 1,
+     "quote_not_in_source": 1
+    },
+    "conflict_events": 13,
+    "fuzzy_quotes": 4
+   },
+   "meta": {
+    "claims": 21,
+    "accepted": 19,
+    "rejected": {
+     "figure_not_in_quote": 1,
+     "out_of_domain": 1
+    },
+    "conflict_events": 13,
+    "fuzzy_quotes": 6
+   },
+   "review": {
+    "claims": 15,
+    "accepted": 15,
+    "rejected": {},
+    "conflict_events": 8,
+    "fuzzy_quotes": 5
+   }
+  },
+  "groups": {
+   "conflict": 25,
+   "consensus": 3,
+   "single": 2
+  },
+  "conflict_types": {
+   "source_disagreement": 6,
+   "definition": 18,
+   "survey_or_date": 1
+  },
+  "reconciled_without_preference": 6,
+  "clusters_dropped": 0,
+  "denial_flags": {}
+ },
+ "accuracy": {
+  "pairs": 30,
+  "policies": {
+   "lww": {
+    "correct": 12.833,
+    "wrong": 17.167
+   },
+   "fww": {
+    "correct": 12.833,
+    "wrong": 17.167
+   },
+   "vote": {
+    "flagged_ok": 8,
+    "correct": 11,
+    "flagged_wrong": 7,
+    "wrong": 4
+   },
+   "concordia": {
+    "flagged_ok": 6,
+    "correct": 13,
+    "wrong_contested": 8,
+    "wrong": 2,
+    "flagged_wrong": 1
+   },
+   "any_accepted": {
+    "correct": 21,
+    "wrong": 9
+   }
+  },
+  "per_pair": [
+   {
+    "entity": "aspree",
+    "attribute": "enrollment",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta"
+    ],
+    "reference": [
+     19114.0
+    ],
+    "lww_correct_share": 0.3333,
+    "vote": "flagged_ok",
+    "concordia": "flagged_ok"
+   },
+   {
+    "entity": "aspree",
+    "attribute": "followup",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup"
+    ],
+    "reference": [
+     4.7
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "aspree",
+    "attribute": "primary_hr",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "review"
+    ],
+    "reference": [
+     1.01
+    ],
+    "lww_correct_share": 0.6667,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "credence",
+    "attribute": "enrollment",
+    "version": null,
+    "channels": [
+     "analysis",
+     "meta",
+     "review"
+    ],
+    "reference": [
+     4401.0
+    ],
+    "lww_correct_share": 0.6667,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "credence",
+    "attribute": "followup",
+    "version": null,
+    "channels": [
+     "meta",
+     "review"
+    ],
+    "reference": [
+     2.62
+    ],
+    "lww_correct_share": 0.5,
+    "vote": "flagged_ok",
+    "concordia": "flagged_ok"
+   },
+   {
+    "entity": "credence",
+    "attribute": "primary_hr",
+    "version": null,
+    "channels": [
+     "analysis",
+     "meta"
+    ],
+    "reference": [
+     0.7
+    ],
+    "lww_correct_share": 0.5,
+    "vote": "flagged_ok",
+    "concordia": "flagged_ok"
+   },
+   {
+    "entity": "dapa_hf",
+    "attribute": "enrollment",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta",
+     "review"
+    ],
+    "reference": [
+     4744.0
+    ],
+    "lww_correct_share": 0.25,
+    "vote": "flagged_ok",
+    "concordia": "correct"
+   },
+   {
+    "entity": "dapa_hf",
+    "attribute": "followup",
+    "version": null,
+    "channels": [
+     "followup",
+     "meta"
+    ],
+    "reference": [
+     1.5166666666666666
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "dapa_hf",
+    "attribute": "primary_hr",
+    "version": null,
+    "channels": [
+     "analysis",
+     "meta",
+     "review"
+    ],
+    "reference": [
+     0.74
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "empa_reg",
+    "attribute": "enrollment",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta",
+     "review"
+    ],
+    "reference": [
+     7020.0,
+     7064.0
+    ],
+    "lww_correct_share": 0.75,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "empa_reg",
+    "attribute": "followup",
+    "version": null,
+    "channels": [
+     "analysis",
+     "review"
+    ],
+    "reference": [
+     3.1
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "empa_reg",
+    "attribute": "primary_hr",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta"
+    ],
+    "reference": [
+     0.86
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "fourier",
+    "attribute": "enrollment",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta",
+     "review"
+    ],
+    "reference": [
+     27564.0
+    ],
+    "lww_correct_share": 0.75,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "fourier",
+    "attribute": "followup",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta",
+     "review"
+    ],
+    "reference": [
+     2.2
+    ],
+    "lww_correct_share": 0.75,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "fourier",
+    "attribute": "primary_hr",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta"
+    ],
+    "reference": [
+     0.85
+    ],
+    "lww_correct_share": 0.3333,
+    "vote": "wrong",
+    "concordia": "correct"
+   },
+   {
+    "entity": "jupiter",
+    "attribute": "enrollment",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta"
+    ],
+    "reference": [
+     17802.0
+    ],
+    "lww_correct_share": 0.3333,
+    "vote": "flagged_ok",
+    "concordia": "flagged_ok"
+   },
+   {
+    "entity": "jupiter",
+    "attribute": "followup",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup"
+    ],
+    "reference": [
+     1.9
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "jupiter",
+    "attribute": "primary_hr",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta",
+     "review"
+    ],
+    "reference": [
+     0.56
+    ],
+    "lww_correct_share": 0.25,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "leader",
+    "attribute": "enrollment",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta",
+     "review"
+    ],
+    "reference": [
+     9340.0,
+     9341.0
+    ],
+    "lww_correct_share": 0.75,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "leader",
+    "attribute": "followup",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "review"
+    ],
+    "reference": [
+     3.8
+    ],
+    "lww_correct_share": 0.6667,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "leader",
+    "attribute": "primary_hr",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta",
+     "review"
+    ],
+    "reference": [
+     0.87
+    ],
+    "lww_correct_share": 0.5,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "paradigm_hf",
+    "attribute": "enrollment",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup"
+    ],
+    "reference": [
+     8442.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "paradigm_hf",
+    "attribute": "followup",
+    "version": null,
+    "channels": [
+     "analysis"
+    ],
+    "reference": [
+     2.25
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "wrong",
+    "concordia": "wrong"
+   },
+   {
+    "entity": "paradigm_hf",
+    "attribute": "primary_hr",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta"
+    ],
+    "reference": [
+     0.8
+    ],
+    "lww_correct_share": 0.3333,
+    "vote": "flagged_wrong",
+    "concordia": "flagged_wrong"
+   },
+   {
+    "entity": "select",
+    "attribute": "enrollment",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta"
+    ],
+    "reference": [
+     17604.0
+    ],
+    "lww_correct_share": 0.3333,
+    "vote": "flagged_ok",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "select",
+    "attribute": "followup",
+    "version": null,
+    "channels": [
+     "review"
+    ],
+    "reference": [
+     3.3166666666666664
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "wrong",
+    "concordia": "wrong"
+   },
+   {
+    "entity": "select",
+    "attribute": "primary_hr",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "review"
+    ],
+    "reference": [
+     0.8
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "sprint",
+    "attribute": "enrollment",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta"
+    ],
+    "reference": [
+     9361.0
+    ],
+    "lww_correct_share": 0.6667,
+    "vote": "flagged_ok",
+    "concordia": "flagged_ok"
+   },
+   {
+    "entity": "sprint",
+    "attribute": "followup",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup"
+    ],
+    "reference": [
+     3.26
+    ],
+    "lww_correct_share": 0.5,
+    "vote": "flagged_ok",
+    "concordia": "flagged_ok"
+   },
+   {
+    "entity": "sprint",
+    "attribute": "primary_hr",
+    "version": null,
+    "channels": [
+     "analysis",
+     "followup",
+     "meta"
+    ],
+    "reference": [
+     0.75
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "wrong_contested"
+   }
+  ]
+ },
+ "deliverables": {
+  "append_only": {
+   "sentences": 26,
+   "numbers": 73,
+   "supported": 69,
+   "unsupported": 4,
+   "facts_multi_with_correct": 18,
+   "facts_multi_all_wrong": 6,
+   "facts_single_wrong": 4,
+   "facts_single_correct": 2
+  },
+  "concordia": {
+   "sentences": 14,
+   "numbers": 63,
+   "supported": 62,
+   "unsupported": 1,
+   "facts_multi_with_correct": 17,
+   "facts_multi_all_wrong": 7,
+   "facts_single_correct": 4,
+   "facts_single_wrong": 2
+  },
+  "lww": {
+   "sentences": 30,
+   "numbers": 30,
+   "supported": 30,
+   "facts_single_correct": 14,
+   "facts_single_wrong": 16
+  },
+  "vote": {
+   "sentences": 30,
+   "numbers": 54,
+   "supported": 53,
+   "unsupported": 1,
+   "facts_multi_with_correct": 8,
+   "facts_multi_all_wrong": 7,
+   "facts_single_correct": 11,
+   "facts_single_wrong": 4
+  }
+ }
+}

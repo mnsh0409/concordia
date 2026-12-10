@@ -1,0 +1,145 @@
+{
+ "name": "trial-figures-10",
+ "title": "Scientific synthesis",
+ "description": "Ten landmark cardiovascular and kidney outcome trials. Four agents each read one kind of later paper about a trial (secondary analysis, follow-up report, meta-analysis, review) and write the trial's figures. The primary report and the ClinicalTrials.gov record are held out as reference.",
+ "sources_note": "Sources: PubMed abstracts of later papers about each trial; only short quotes are shown, each linked to PubMed.",
+ "reference_note": "Reference: each trial's primary report (and its ClinicalTrials.gov enrollment), never shown to the agents. Correct: a rounding of, or within 1% (follow-up 2%) of, a reference value; hazard ratios must match to their stated precision.",
+ "languages": [
+  "analysis",
+  "followup",
+  "meta",
+  "review"
+ ],
+ "language_names": {
+  "analysis": "secondary-analysis",
+  "followup": "follow-up-report",
+  "meta": "meta-analysis",
+  "review": "review"
+ },
+ "channel_kind": "source",
+ "redistribute_text": false,
+ "as_of_label": "year",
+ "reader": {
+  "intro": "You are the {channel_name} reader in a team of agents that synthesizes evidence about clinical trials. You read the PubMed abstract of one paper related to a trial and write the figures it states about that trial into the team's shared memory.",
+  "source_kind": "abstract",
+  "several": "for example randomized and analyzed participants, or the main analysis and an extended follow-up",
+  "value_text_extra": ", with its digits and separators (for example 9361, 27,564 or 0.75)",
+  "value_rule": "the same figure as a plain number in the unit you report. Do not convert units.",
+  "as_of_rule": "always 0 for this mission.",
+  "qualifier_examples": "'analyzed participants', 'extended follow-up', 'mean, not median', 'pooled across trials', 'subgroup'",
+  "entity_note": " ({full_name}, {nct})",
+  "agents_phrase": "Agents that read different papers related to the same clinical trial",
+  "definition_examples": "participants randomized versus treated or analyzed, median versus mean follow-up, the main analysis versus an extended follow-up or a subgroup, a pooled estimate versus the trial's own"
+ },
+ "attributes": {
+  "enrollment": {
+   "unit": "count",
+   "dim": "count",
+   "time_varying": false,
+   "describe": "number of participants randomized in this trial (the whole trial, not a subgroup and not several trials pooled)"
+  },
+  "followup": {
+   "unit": "years",
+   "dim": "years",
+   "time_varying": false,
+   "eval_rel_tol": 0.02,
+   "describe": "median duration of follow-up in the trial's main analysis (the mean if no median is given)"
+  },
+  "primary_hr": {
+   "unit": "ratio",
+   "dim": "ratio",
+   "time_varying": false,
+   "describe": "hazard ratio for the trial's primary outcome in its main analysis (not a subgroup, a secondary outcome or a pooled estimate)"
+  }
+ },
+ "types": {
+  "trial": {
+   "domain": {
+    "enrollment": [
+     100,
+     100000
+    ],
+    "followup": [
+     0.1,
+     20
+    ],
+    "primary_hr": [
+     0.1,
+     5
+    ]
+   }
+  }
+ },
+ "entities": [
+  {
+   "id": "sprint",
+   "title": "SPRINT",
+   "type": "trial",
+   "full_name": "Systolic Blood Pressure Intervention Trial",
+   "nct": "NCT01206062"
+  },
+  {
+   "id": "empa_reg",
+   "title": "EMPA-REG OUTCOME",
+   "type": "trial",
+   "full_name": "empagliflozin cardiovascular outcome trial in type 2 diabetes",
+   "nct": "NCT01131676"
+  },
+  {
+   "id": "dapa_hf",
+   "title": "DAPA-HF",
+   "type": "trial",
+   "full_name": "dapagliflozin in heart failure with reduced ejection fraction",
+   "nct": "NCT03036124"
+  },
+  {
+   "id": "paradigm_hf",
+   "title": "PARADIGM-HF",
+   "type": "trial",
+   "full_name": "sacubitril/valsartan versus enalapril in heart failure",
+   "nct": "NCT01035255"
+  },
+  {
+   "id": "leader",
+   "title": "LEADER",
+   "type": "trial",
+   "full_name": "liraglutide cardiovascular outcome trial in type 2 diabetes",
+   "nct": "NCT01179048"
+  },
+  {
+   "id": "fourier",
+   "title": "FOURIER",
+   "type": "trial",
+   "full_name": "evolocumab in atherosclerotic cardiovascular disease",
+   "nct": "NCT01764633"
+  },
+  {
+   "id": "jupiter",
+   "title": "JUPITER",
+   "type": "trial",
+   "full_name": "rosuvastatin in people with elevated C-reactive protein",
+   "nct": "NCT00239681"
+  },
+  {
+   "id": "aspree",
+   "title": "ASPREE",
+   "type": "trial",
+   "full_name": "aspirin in reducing events in the elderly",
+   "nct": "NCT01038583"
+  },
+  {
+   "id": "select",
+   "title": "SELECT",
+   "type": "trial",
+   "full_name": "semaglutide cardiovascular outcomes in obesity without diabetes",
+   "nct": "NCT03574597"
+  },
+  {
+   "id": "credence",
+   "title": "CREDENCE",
+   "type": "trial",
+   "full_name": "canagliflozin and renal outcomes in type 2 diabetes and nephropathy",
+   "nct": "NCT02065791"
+  }
+ ]
+}

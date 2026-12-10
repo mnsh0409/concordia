@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concordia inspector</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --ink:#1d1d1b; --ink2:#55554f; --ink3:#8a8a82; --line:#e2e1dc;
+  --accent:#2b5fab; --accent-soft:#e6eef9;
+  --ok:#2f7d4f; --ok-soft:#e4f2e9; --warn:#a8650a; --warn-soft:#fbf0dc; --bad:#b33a3a; --bad-soft:#f8e3e1;
+  --muted-soft:#eeeeea; --mark:#fde68a;
+  --en:#3b6fb6; --zh:#c0392b; --ja:#8e44ad; --de:#2e7d32; --fr:#d35400;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK SC", "Microsoft YaHei", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+[data-theme=dark]{
+  --bg:#161615; --card:#1f1f1d; --ink:#ecebe6; --ink2:#b9b8b0; --ink3:#86857d; --line:#34332f;
+  --accent:#7ea6e8; --accent-soft:#22324a; --ok:#6cc18f; --ok-soft:#1f3328; --warn:#e2a64a; --warn-soft:#3a2c17;
+  --bad:#ee8580; --bad-soft:#3d2221; --muted-soft:#2a2a27; --mark:#6b5a12;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;padding:8px 18px;flex-wrap:wrap}
+header h1{font-size:16px;margin:0 8px 0 0;font-weight:650;letter-spacing:.2px}
+header h1 span{color:var(--ink3);font-weight:400}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink2);padding:5px 10px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.spacer{flex:1}
+button.icon{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:8px;padding:5px 9px;cursor:pointer;font:inherit}
+main{max-width:1280px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:14px;margin:0 0 10px;font-weight:650}
+.card h3{font-size:13px;margin:12px 0 6px;font-weight:650;color:var(--ink2)}
+.sub{color:var(--ink3);font-size:12px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink2);font-size:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:12px}
+td.num,th.num{text-align:right}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--accent-soft)}
+tr.sel td{background:var(--accent-soft)}
+.chip{display:inline-block;border-radius:5px;padding:0 6px;font-size:11.5px;line-height:18px;font-weight:600;margin:0 3px 2px 0;white-space:nowrap}
+.lang{color:#fff}
+.lang-en{background:var(--en)} .lang-zh{background:var(--zh)} .lang-ja{background:var(--ja)} .lang-de{background:var(--de)} .lang-fr{background:var(--fr)}
+.st-commit{background:var(--ok-soft);color:var(--ok)} .st-conflict{background:var(--warn-soft);color:var(--warn)}
+.st-reject{background:var(--bad-soft);color:var(--bad)} .st-muted{background:var(--muted-soft);color:var(--ink2)}
+.flag-preferred{background:var(--ok-soft);color:var(--ok)} .flag-alternative{background:var(--accent-soft);color:var(--accent)}
+.flag-disputed{background:var(--warn-soft);color:var(--warn)}
+.bar{height:8px;border-radius:4px;background:var(--accent);display:inline-block;vertical-align:middle}
+.quote{font-size:13px;color:var(--ink);background:var(--muted-soft);border-radius:6px;padding:4px 8px;margin:3px 0;word-break:break-word}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.fig{font-family:var(--mono);font-size:12.5px}
+a{color:var(--accent)}
+.clusters{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.cluster{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.cluster.dropped{opacity:.55;border-style:dashed}
+.cluster .val{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+.cluster.pref{border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}
+.verdict{margin-top:8px;font-size:13px;color:var(--ink2)}
+.dots{display:flex;gap:3px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:3px}
+.dot.commit{background:var(--ok)} .dot.conflict{background:var(--warn)} .dot.reject{background:var(--bad)}
+.gridtab td{padding:4px 6px} .gridtab td.cell{cursor:pointer;min-width:76px} .gridtab td.cell:hover{background:var(--accent-soft)}
+.sent{margin:4px 0;line-height:1.55}
+.cite{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin:0 1px;cursor:pointer;color:var(--accent)}
+.cite.hot{background:var(--accent);color:#fff}
+.unsup{background:var(--bad-soft);color:var(--bad);border-radius:3px;padding:0 2px}
+.cols4{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.pol{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.pol h4{margin:0 0 4px;font-size:13px}
+.hidden{display:none}
+.filters button{margin:0 4px 6px 0}
+.small{font-size:12px}
+.err{color:var(--bad)}
+input[type=range]{width:320px}
+.lineage{border-left:3px solid var(--accent);padding-left:10px;margin-top:8px}
+.ref{color:var(--ink3);font-size:12px}
+footer{color:var(--ink3);font-size:12px;text-align:center;padding:16px}
+/* paper mode: compact, print-friendly */
+body.paper{background:#fff;font-size:12px}
+body.paper header, body.paper footer{display:none}
+body.paper main{padding:6px;max-width:none}
+body.paper .card{border-color:#d6d6d0;padding:8px 10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Concordia <span>shared-memory inspector</span></h1>
+  <div class="seg" id="missel"></div>
+  <div class="seg" id="runsel"></div>
+  <div class="seg" id="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="grid">Mission</button>
+    <button data-tab="conflicts">Conflicts</button>
+    <button data-tab="entity">Entity</button>
+    <button data-tab="tolerance">Tolerance</button>
+  </div>
+  <div class="spacer"></div>
+  <label class="icon" title="Load another bundle">Bundle&hellip; <input id="file" type="file" accept=".json" class="hidden"></label>
+  <button class="icon" id="theme" title="Toggle theme">&#9680;</button>
+</header>
+<main id="main"><div class="card">Loading&hellip;</div></main>
+<footer id="foot"></footer>
+
+<script id="bundle" type="application/json">null</script>
+<script>
+"use strict";
+const S = {bundle:null, M:null, run:null, tab:"overview", entity:null, policy:"concordia", typeFilter:"all", tol:0, focusItem:null};
+const POLICY_NAME = {append_only:"Append-only", lww:"Last writer wins", vote:"Majority vote", concordia:"Concordia"};
+const REASON = {
+  schema_attribute:"attribute not in schema", schema_unit:"unit not allowed",
+  quote_not_in_source:"quote not in source", figure_not_in_quote:"figure not in quote",
+  unparseable:"figure unparseable", misread_figure:"misread figure", out_of_domain:"out of domain"};
+const TYPE_NAME = {survey_or_date:"survey or date", definition:"definition", extraction_error:"extraction error",
+  source_disagreement:"source disagreement", unparsed:"unparsed", unknown:"unknown"};
+const UNIT = {m:"m", km:"km", km2:"km²", "m3/s":"m³/s", count:"", year:"", ft:"ft", mi:"mi", mi2:"sq mi", ha:"ha", m2:"m²", "ft3/s":"ft³/s",
+  years:"years", months:"months", weeks:"weeks", days:"days", ratio:"", date:""};
+const $ = (sel, el=document) => el.querySelector(sel);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtInt = x => x == null ? "–" : Number(x).toLocaleString("en-US");
+
+function fmtVal(v, step){
+  if (v == null) return "?";
+  if (!step || step >= 1) return Math.round(v).toLocaleString("en-US");
+  const d = Math.max(0, Math.min(6, Math.round(-Math.log10(step))));
+  return v.toLocaleString("en-US", {minimumFractionDigits:d, maximumFractionDigits:d});
+}
+function fmtRaw(v){
+  if (v == null) return "?";
+  if (Math.abs(v - Math.round(v)) < 1e-9) return Math.round(v).toLocaleString("en-US");
+  return v.toLocaleString("en-US", {maximumFractionDigits:6});
+}
+const PALETTE = ["#3b6fb6","#c0392b","#8e44ad","#2e7d32","#d35400","#00838f","#6d4c41","#5c6bc0"];
+const langChip = l => { const i = S.M ? S.M.schema.languages.indexOf(l) : -1;
+  return `<span class="chip lang" style="background:${PALETTE[i >= 0 ? i % PALETTE.length : 7]}" title="${esc((S.M && S.M.schema.language_names[l]) || l)}">${esc(l)}</span>`; };
+const dimOf = attr => { const a = S.M && S.M.schema.attributes[attr]; return a ? (a.dim || "") : ""; };
+const isoOf = n => new Date(Math.round(n) * 86400000).toISOString().slice(0, 10);
+const ymdIso = v => { const x = Math.round(+v); if (!isFinite(x)) return String(v);
+  const y = Math.floor(x/10000), m = Math.floor(x/100) % 100, d = x % 100; return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`; };
+function showVal(attr, v, step){ if (v == null) return "?"; return dimOf(attr) === "date" ? isoOf(v) : fmtVal(v, step); }
+const statusChip = c => c.status === "rejected"
+  ? `<span class="chip st-reject" title="${esc(c.detail||"")}">${esc(REASON[c.reason]||c.reason)}</span>`
+  : `<span class="chip ${c.event === "conflict" ? "st-conflict" : "st-commit"}">${c.event === "conflict" ? "conflict" : "committed"}</span>`;
+const flagChip = f => f ? `<span class="chip flag-${esc(f)}">${esc(f)}</span>` : "";
+
+/* ---------- indexing ---------- */
+function indexRun(r){
+  if (r._ix) return r._ix;
+  const ix = {claim:{}, byEntity:{}, group:{}, clusters:{}, recon:{}, view:{}, sent:r.sentences||{}};
+  for (const c of r.claims){ ix.claim[c.claim_id] = c; (ix.byEntity[c.entity] ||= []).push(c); }
+  for (const g of r.groups) ix.group[g.group_key] = g;
+  for (const c of r.clusters) (ix.clusters[c.group_key] ||= []).push(c);
+  for (const x of r.reconciliations){ x.decisionsList = JSON.parse(x.decisions||"[]"); ix.recon[x.group_key] = x; }
+  for (const [p, items] of Object.entries(r.views||{})){
+    ix.view[p] = {};
+    for (const it of items) (ix.view[p][it.entity] ||= []).push(it);
+  }
+  return (r._ix = ix);
+}
+function refsFor(entity, attr){ return (S.M.reference||[]).filter(r => r.entity===entity && r.attribute===attr); }
+function entityOf(id){ return S.M.entities.find(e => e.id === id); }
+function unitOf(attr){ const a = S.M.schema.attributes[attr]; return a ? (UNIT[a.unit] ?? a.unit) : ""; }
+
+/* ---------- figure highlighting ---------- */
+function digitsOf(s){ return String(s||"").normalize("NFKC").replace(/\D/g, ""); }
+function highlightFigure(quote, valueText){
+  const q = String(quote||""), want = digitsOf(valueText);
+  if (!want) return esc(q);
+  const re = /-?\d(?:[\d.,' ’  ]*\d)?/g; let m;
+  while ((m = re.exec(q.normalize("NFKC"))) !== null){
+    if (m[0].replace(/\D/g, "") === want){
+      const nq = q.normalize("NFKC");
+      return esc(nq.slice(0, m.index)) + "<mark>" + esc(m[0]) + "</mark>" + esc(nq.slice(m.index + m[0].length));
+    }
+  }
+  return esc(q);
+}
+function sourceLink(c){
+  const doc = S.M.sources[c.entity + ":" + c.lang];
+  return doc ? `<a href="${esc(doc.url)}" target="_blank" rel="noopener" class="small">${esc(doc.title)} (rev ${esc(doc.revid)})</a>` : "";
+}
+function claimLine(c){
+  const raw = dimOf(c.attribute) === "date" ? ymdIso(c.value_reported) : `${fmtRaw(c.value_reported)} ${esc(UNIT[c.unit] ?? c.unit ?? "")}`;
+  const shown = c.status === "accepted" ? `${showVal(c.attribute, c.value, c.step)} ${unitOf(c.attribute)}` : raw;
+  const extra = [c.as_of ? `${esc(S.M.schema.as_of_label || "year")} ${c.as_of}` : "", c.qualifier ? esc(c.qualifier) : ""].filter(Boolean).join("; ");
+  return `<div style="margin:6px 0">${langChip(c.lang)} <span class="fig">${esc(c.value_text)}</span> &rarr; <b>${shown}</b>
+    ${extra ? `<span class="sub">(${extra})</span>` : ""} ${statusChip(c)} <span class="sub">${esc(c.claim_id)}</span>
+    <div class="quote">${highlightFigure(c.evidence, c.value_text)}</div>${sourceLink(c)}</div>`;
+}
+
+/* ---------- overview ---------- */
+function viewOverview(){
+  const r = S.run, m = r.metrics || {}, g = m.gate || {}, acc = m.accuracy || {}, del = m.deliverables || {};
+  const rej = Object.entries(g.rejected || {}).sort((a,b) => b[1]-a[1]);
+  const maxRej = Math.max(1, ...rej.map(x => x[1]));
+  const types = Object.entries(g.conflict_types || {}).sort((a,b) => b[1]-a[1]);
+  const groups = g.groups || {};
+  const nConf = groups.conflict || 0, nGroups = Object.values(groups).reduce((a,b) => a+b, 0);
+  const langs = S.M.schema.languages;
+  const P = acc.policies || {};
+  const accRow = (key, name, note) => {
+    const t = P[key] || {}; const n = acc.pairs || 0;
+    const pct = x => n ? (100*(x||0)/n).toFixed(1) + "%" : "–";
+    const flagged = (t.flagged_ok||0) + (t.flagged_wrong||0);
+    return `<tr><td>${name}${note ? ` <span class="sub">${note}</span>` : ""}</td><td class="num">${pct(t.correct)}</td>
+      <td class="num">${pct(t.wrong)}</td><td class="num">${t.wrong_contested ? pct(t.wrong_contested) : "–"}</td>
+      <td class="num">${flagged ? pct(flagged) : "–"}</td></tr>`;
+  };
+  const delRow = p => { const d = del[p]; if (!d) return "";
+    return `<tr><td>${POLICY_NAME[p]}</td><td class="num">${fmtInt(d.numbers)}</td><td class="num">${fmtInt(d.unsupported||0)}</td>
+      <td class="num">${fmtInt(d.facts_single_wrong||0)}</td><td class="num">${fmtInt(d.facts_multi_with_correct||0)}</td></tr>`; };
+  return `
+  <div class="card"><h2>${esc(r.model)} <span class="sub">(${esc(r.backend)}; recorded ${esc((r.meta.finished||"").slice(0,10))})</span></h2>
+    <div class="grid4">
+      <div class="stat"><b>${fmtInt(r.meta.documents_read)}</b><span>documents read by ${langs.length} ${S.M.schema.channel_kind === "language" ? "language agents" : "source agents"}</span></div>
+      <div class="stat"><b>${fmtInt(g.claims)}</b><span>claims written to shared memory</span></div>
+      <div class="stat"><b>${fmtInt(g.claims - g.accepted)}</b><span>rejected at the gate</span></div>
+      <div class="stat"><b>${fmtInt(nConf)}</b><span>of ${fmtInt(nGroups)} attribute groups in conflict</span></div>
+    </div></div>
+  <div class="cols4">
+    <div class="card"><h2>Why writes were rejected</h2>
+      <table>${rej.map(([k,v]) => `<tr><td>${esc(REASON[k]||k)}</td><td class="num">${v}</td>
+        <td style="width:45%"><span class="bar" style="width:${(100*v/maxRej).toFixed(0)}%"></span></td></tr>`).join("") || "<tr><td>none</td></tr>"}</table></div>
+    <div class="card"><h2>How the reconciler labeled conflicts</h2>
+      <table>${types.map(([k,v]) => `<tr><td>${esc(TYPE_NAME[k]||k)}</td><td class="num">${v}</td></tr>`).join("") || "<tr><td>not run</td></tr>"}
+      <tr><td class="sub">no preferred figure</td><td class="num sub">${fmtInt(g.reconciled_without_preference)}</td></tr>
+      <tr><td class="sub">clusters dropped as extraction errors</td><td class="num sub">${fmtInt(g.clusters_dropped)}</td></tr></table></div>
+  </div>
+  <div class="card"><h2>Per ${S.M.schema.channel_kind === "language" ? "language agent" : "agent"}</h2><table>
+    <tr><th>agent</th><th class="num">claims</th><th class="num">committed or in conflict</th><th class="num">rejected</th><th class="num">conflict on arrival</th><th class="num">inexact quotes</th></tr>
+    ${langs.map(l => { const x = (g.by_lang||{})[l] || {}; const nr = Object.values(x.rejected||{}).reduce((a,b)=>a+b,0);
+      return `<tr><td>${langChip(l)} ${esc(S.M.schema.language_names[l]||l)}</td><td class="num">${fmtInt(x.claims)}</td><td class="num">${fmtInt(x.accepted)}</td>
+      <td class="num">${fmtInt(nr)}</td><td class="num">${fmtInt(x.conflict_events)}</td><td class="num">${fmtInt(x.fuzzy_quotes)}</td></tr>`; }).join("")}</table></div>
+  <div class="cols4">
+  <div class="card"><h2>What the memory says, against the reference</h2>
+    <div class="sub" style="margin-bottom:6px">${fmtInt(acc.pairs)} ${esc(S.M.schema.as_of_label === "round" ? "edition\u2013date" : "entity\u2013attribute")} pairs with a reference value. ${esc(S.M.reference_note || "")}</div>
+    <table><tr><th>memory policy</th><th class="num">correct</th><th class="num">wrong, stated alone</th><th class="num">wrong, others shown</th><th class="num">flagged</th></tr>
+    ${accRow("lww", "Last writer wins", "mean over all write orders")}
+    ${accRow("fww", "First writer wins", "mean over all write orders")}
+    ${accRow("vote", "Majority vote", "")}
+    ${accRow("concordia", "Concordia", "")}
+    ${accRow("any_accepted", "Oracle", "any committed claim correct")}</table></div>
+  <div class="card"><h2>Fact sheets written from each memory</h2>
+    <table><tr><th>memory policy</th><th class="num">figures</th><th class="num">not in cited item</th><th class="num">wrong, stated alone</th><th class="num">alternatives shown</th></tr>
+    ${["append_only","lww","vote","concordia"].map(delRow).join("") || "<tr><td>writers not run</td></tr>"}</table></div>
+  </div>`;
+}
+
+/* ---------- mission grid ---------- */
+function viewGrid(){
+  const ix = indexRun(S.run), langs = S.M.schema.languages;
+  const types = [...new Set(S.M.entities.map(e => e.type))];
+  let html = `<div class="card"><h2>Mission: ${S.M.entities.length} entities &times; ${langs.length} ${S.M.schema.channel_kind === "language" ? "language agents" : "agents"}</h2>
+    <div class="sub" style="margin-bottom:8px">Each square is one write: <span class="chip st-commit">committed</span><span class="chip st-conflict">conflict on arrival</span><span class="chip st-reject">rejected</span>. Click a row to open the entity.</div>
+    <table class="gridtab"><tr><th>entity</th>${langs.map(l => `<th>${langChip(l)}</th>`).join("")}<th class="num">conflicts</th></tr>`;
+  for (const t of types){
+    html += `<tr><td colspan="${langs.length+2}" class="sub" style="padding-top:10px;font-weight:600">${esc(t)}</td></tr>`;
+    for (const e of S.M.entities.filter(x => x.type === t)){
+      const cs = ix.byEntity[e.id] || [];
+      const nConf = S.run.groups.filter(g => g.entity === e.id && g.status === "conflict").length;
+      html += `<tr class="click" data-entity="${esc(e.id)}"><td>${esc(e.title)}</td>` + langs.map(l => {
+        const mine = cs.filter(c => c.lang === l);
+        const has = S.M.sources[e.id + ":" + l];
+        return `<td class="cell">${has ? `<div class="dots">${mine.map(c => `<span class="dot ${c.status==="rejected"?"reject":c.event}" title="${esc(c.attribute)}: ${esc(c.value_text)}"></span>`).join("") || '<span class="sub">none</span>'}</div>` : `<span class="sub">${S.M.schema.channel_kind === "language" ? "no article" : "no source"}</span>`}</td>`;
+      }).join("") + `<td class="num">${nConf || ""}</td></tr>`;
+    }
+  }
+  return html + "</table></div>";
+}
+
+/* ---------- conflict cards ---------- */
+function conflictCard(gkey, compact){
+  const ix = indexRun(S.run), g = ix.group[gkey], cls = ix.clusters[gkey] || [], rec = ix.recon[gkey];
+  const dec = {}; if (rec) for (const d of rec.decisionsList) dec[d.index] = d;
+  const e = entityOf(g.entity);
+  const refs = refsFor(g.entity, g.attribute);
+  return `<div class="card"><h2>${esc(e.title)} &middot; ${esc(g.attribute)}${g.as_of ? ` (${esc(S.M.schema.as_of_label || "year")} ${g.as_of})` : ""}
+      ${rec ? `<span class="chip st-muted">${esc(TYPE_NAME[rec.conflict_type]||rec.conflict_type)}</span>` : '<span class="chip st-conflict">not reconciled</span>'}</h2>
+    <div class="clusters">${cls.map(c => {
+      const d = dec[c.idx] || {keep:true, qualifier:""}; const recPref = rec && rec.preferred === c.idx;
+      // What the Concordia memory holds for this cluster; the reconciler's own answer is a suggestion
+      // that the view's rule can override (only an extraction error drops a cluster).
+      const held = ((ix.view.concordia || {})[g.entity] || []).find(it => it.attribute === g.attribute &&
+        (g.as_of == null || (it.as_of || null) === g.as_of) && Math.abs(it.value - c.value) <= 1e-9 * Math.max(1, Math.abs(c.value)));
+      const status = !ix.view.concordia ? (recPref ? "preferred" : (d.keep ? "kept" : "dropped"))
+        : (held ? (held.flag || "kept") : "dropped");
+      const note = !ix.view.concordia ? "" : (!d.keep && held ? "reconciler would drop"
+        : (recPref && status !== "preferred" ? "reconciler would prefer" : ""));
+      return `<div class="cluster ${status === "dropped" ? "dropped" : ""} ${status === "preferred" ? "pref" : ""}">
+        <div class="val">${showVal(g.attribute, c.value, c.step)} ${unitOf(g.attribute)}</div>
+        <div class="sub">${status}${d.qualifier ? " &middot; " + esc(d.qualifier) : ""} &middot; ${c.n_langs} ${S.M.schema.channel_kind === "language" ? "language" : "agent"}${c.n_langs>1?"s":""}${note ? ` &middot; <i>${note}</i>` : ""}</div>
+        ${c.members.map(([cid]) => claimLine(ix.claim[cid])).join("")}
+      </div>`; }).join("")}</div>
+    ${rec ? `<div class="verdict"><b>Reconciler:</b> ${esc(rec.rationale)}</div>` : ""}
+    ${!compact && refs.length ? `<div class="ref" style="margin-top:6px">Reference (evaluation only): ${refs.map(r => showVal(g.attribute, r.value, r.step) + (r.as_of ? ` (${r.as_of})` : "")).join(", ")} ${unitOf(g.attribute)}</div>` : ""}
+  </div>`;
+}
+function denialCard(entity){
+  // The gate's sixth check: pairs of accepted writes that violate a denial constraint (flagged, not rejected).
+  const ix = indexRun(S.run), names = S.M.schema.denials || {};
+  const flags = (S.run.edges || []).filter(x => String(x.kind).startsWith("dc:") &&
+    (ix.claim[x.claim_new] || {}).entity === entity);
+  if (!flags.length) return "";
+  const side = c => `${langChip(c.lang)} ${esc(c.attribute)} <b>${showVal(c.attribute, c.value, c.step)} ${unitOf(c.attribute)}</b> <span class="sub">${esc(c.claim_id)}</span>`;
+  return `<div class="card"><h2>Denial-constraint flags (${flags.length})</h2>${flags.map(x => {
+      const a = ix.claim[x.claim_new], b = ix.claim[x.claim_old], id = String(x.kind).slice(3);
+      return `<div style="margin:6px 0"><span class="chip st-conflict">${esc(names[id] || id)}</span> ${a ? side(a) : esc(x.claim_new)} &nbsp;against&nbsp; ${b ? side(b) : esc(x.claim_old)}</div>`;
+    }).join("")}<div class="sub" style="margin-top:6px">Both writes stay in the memory; the flag records that they cannot both hold.</div></div>`;
+}
+function viewConflicts(){
+  const ix = indexRun(S.run);
+  const conf = S.run.groups.filter(g => g.status === "conflict");
+  const types = {}; for (const g of conf){ const t = (ix.recon[g.group_key]||{}).conflict_type || "not reconciled"; types[t] = (types[t]||0) + 1; }
+  const shown = conf.filter(g => S.typeFilter === "all" || ((ix.recon[g.group_key]||{}).conflict_type || "not reconciled") === S.typeFilter);
+  return `<div class="card"><h2>${conf.length} conflicting attribute groups</h2>
+    <div class="filters seg" style="border:0">${["all", ...Object.keys(types)].map(t => `<button class="icon ${S.typeFilter===t?"on":""}" data-type="${esc(t)}">${esc(TYPE_NAME[t]||t)}${t==="all" ? "" : " ("+types[t]+")"}</button>`).join("")}</div></div>
+    ${shown.map(g => conflictCard(g.group_key)).join("")}`;
+}
+
+/* ---------- entity ---------- */
+function numbersIn(text){
+  const out = []; const re = /(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?:\s*(?:million|billion))?/gi; let m;
+  while ((m = re.exec(text)) !== null){
+    const s = m[0].toLowerCase(); const mult = s.includes("million") ? 1e6 : (s.includes("billion") ? 1e9 : 1);
+    const v = parseFloat(s.replace(/million|billion/g, "").replace(/[^\d.\-]/g, ""));
+    if (!isNaN(v)) out.push({start:m.index, end:m.index + m[0].length, value:v*mult});
+  }
+  return out;
+}
+function renderSentence(s, items, policy){
+  const allowed = [];
+  const cited = s.cites.map(k => items.find(it => it.item_id === k)).filter(Boolean);
+  for (const it of cited){
+    if (it.value != null && dimOf(it.attribute) === "date"){ const d = new Date(Math.round(it.value) * 86400000);
+      allowed.push(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); }
+    else if (it.value != null) allowed.push(it.value);
+    if (it.as_of) allowed.push(it.as_of);
+    for (const y of (it.qualifier||"").match(/\b(1\d{3}|20\d{2})\b/g) || []) allowed.push(+y); }
+  const prefix = s.cites.length ? s.cites[0].split("/")[0] + "/" : "";
+  const chip = id => `<span class="cite" data-item="${esc(prefix + id)}" data-policy="${policy}">${esc(id)}</span>`;
+  const text = s.text;
+  const marks = [];
+  for (const n of numbersIn(text)){
+    const ok = allowed.some(a => Math.abs(n.value - a) <= Math.max(1e-6, 0.005*Math.abs(a)));
+    marks.push({start:n.start, end:n.end, html: ok ? esc(text.slice(n.start, n.end))
+      : `<span class="unsup" title="not in a cited memory item">${esc(text.slice(n.start, n.end))}</span>`});
+  }
+  const citeRe = /\[(m\d+(?:\s*,\s*m\d+)*)\]/g; let m; const inText = new Set();
+  while ((m = citeRe.exec(text)) !== null){
+    const ids = m[1].split(/\s*,\s*/); ids.forEach(i => inText.add(i));
+    marks.push({start:m.index, end:m.index + m[0].length, html: ids.map(chip).join("")});
+  }
+  marks.sort((a,b) => a.start - b.start);
+  let html = "", pos = 0;
+  for (const mk of marks){ if (mk.start < pos) continue; html += esc(text.slice(pos, mk.start)) + mk.html; pos = mk.end; }
+  html += esc(text.slice(pos));
+  const rest = s.cites.map(k => k.split("/").pop()).filter(id => !inText.has(id)).map(chip).join("");
+  return `<div class="sent">${html} ${rest}</div>`;
+}
+function memoryTable(entity, policy){
+  const ix = indexRun(S.run), items = (ix.view[policy]||{})[entity] || [];
+  return `<table><tr><th>item</th><th>attribute</th><th class="num">figure</th><th>note</th><th>status</th><th>sources</th></tr>
+    ${items.map(it => `<tr class="click ${S.focusItem===it.item_id?"sel":""}" data-item="${esc(it.item_id)}">
+      <td class="sub">${esc(it.item_id.split("/").pop())}</td><td>${esc(it.attribute)}</td>
+      <td class="num"><b>${it.value == null ? "?" : (dimOf(it.attribute) === "date" ? isoOf(it.value) : (it.step ? fmtVal(it.value, it.step) : fmtRaw(it.value)))}</b> ${esc(UNIT[it.unit] ?? it.unit ?? "")}${it.as_of ? ` <span class="sub">(${it.as_of})</span>` : ""}</td>
+      <td class="small">${esc(it.qualifier||"")}</td><td>${flagChip(it.flag)}</td>
+      <td>${(it.langs||"").split(",").filter(Boolean).map(langChip).join("")}</td></tr>`).join("")}</table>`;
+}
+function lineagePanel(entity, policy, itemId){
+  const ix = indexRun(S.run), it = ((ix.view[policy]||{})[entity] || []).find(x => x.item_id === itemId);
+  if (!it) return "";
+  const sents = ((ix.sent[policy]||{})[entity] || []).filter(s => s.cites.includes(itemId));
+  return `<div class="lineage"><div class="sub">Lineage of ${esc(itemId.split("/").pop())}: ${sents.length} fact-sheet sentence${sents.length===1?"":"s"} &larr; memory item &larr; ${it.claims.length} claim${it.claims.length===1?"":"s"} &larr; source revisions</div>
+    ${sents.map(s => `<div class="sent">&ldquo;${esc(s.text)}&rdquo;</div>`).join("")}
+    ${it.claims.map(cid => claimLine(ix.claim[cid])).join("")}</div>`;
+}
+function viewEntity(){
+  const ents = S.M.entities;
+  if (!S.entity) S.entity = (S.run.groups.find(g => g.status === "conflict") || {}).entity || ents[0].id;
+  const e = entityOf(S.entity), ix = indexRun(S.run), cs = ix.byEntity[e.id] || [];
+  const conf = S.run.groups.filter(g => g.entity === e.id && g.status === "conflict");
+  const rejected = cs.filter(c => c.status === "rejected");
+  const sitelinks = e.sitelinks || {};
+  const refs = (S.M.reference||[]).filter(r => r.entity === e.id);
+  const policies = Object.keys(POLICY_NAME).filter(p => ix.view[p]);
+  return `<div class="card"><h2><select id="entsel">${ents.map(x => `<option value="${esc(x.id)}" ${x.id===e.id?"selected":""}>${esc(x.title)}</option>`).join("")}</select>
+      <span class="sub">${esc(e.type)}${e.qid ? " &middot; " + esc(e.qid) : ""}</span></h2>
+      <div class="small">${S.M.schema.languages.map(l => sitelinks[l] ? `${langChip(l)}${esc(sitelinks[l])}` : "").filter(Boolean).join(" &nbsp; ")}</div></div>
+    <div class="card"><h2>Shared memory <span class="seg" id="polsel" style="margin-left:8px">${policies.map(p => `<button data-policy="${p}" class="${S.policy===p?"on":""}">${POLICY_NAME[p]}</button>`).join("")}</span></h2>
+      ${memoryTable(e.id, S.policy)}
+      ${S.focusItem ? lineagePanel(e.id, S.policy, S.focusItem) : '<div class="sub" style="margin-top:6px">Click an item to trace it to the fact sheets, the agents\' claims and the source revisions.</div>'}
+      ${refs.length ? `<div class="ref" style="margin-top:8px">Reference (evaluation only, never shown to agents): ${refs.filter(r=>!S.M.schema.attributes[r.attribute].time_varying || r.as_of).map(r => `${esc(r.attribute)}${r.as_of ? " (" + r.as_of + ")" : ""} ${showVal(r.attribute, r.value, r.step)} ${unitOf(r.attribute)}`).join("; ")}</div>` : ""}
+    </div>
+    ${conf.map(g => conflictCard(g.group_key, true)).join("")}
+    <div class="card"><h2>Fact sheets written from each memory</h2><div class="cols4">
+      ${policies.map(p => `<div class="pol"><h4>${POLICY_NAME[p]}</h4>${((ix.sent[p]||{})[e.id] || []).map(s => renderSentence(s, (ix.view[p]||{})[e.id] || [], p)).join("") || '<div class="sub">not written</div>'}</div>`).join("")}
+    </div><div class="sub" style="margin-top:6px"><span class="unsup">red</span> figures do not appear in any memory item the sentence cites.</div></div>
+    ${denialCard(e.id)}
+    <div class="card"><h2>Rejected writes (${rejected.length})</h2>${rejected.map(claimLine).join("") || '<div class="sub">none</div>'}</div>`;
+}
+
+/* ---------- tolerance ---------- */
+function compatible(a, sa, b, sb, rel){
+  const gap = Math.abs(a - b);
+  if (gap <= (sa + sb)/2 + 1e-9*Math.max(1, Math.abs(a), Math.abs(b))) return true;
+  return rel > 0 && gap <= rel*Math.max(Math.abs(a), Math.abs(b));
+}
+function dateOnly(){ return Object.values(S.M.schema.attributes).every(a => a.dim === "date"); }
+function conflictsAt(rel){
+  const ix = indexRun(S.run), out = [];
+  for (const g of S.run.groups){
+    const cs = S.run.claims.filter(c => c.group_key === g.group_key && c.status === "accepted")
+      .sort((x,y) => x.step - y.step || x.value - y.value || (x.lang < y.lang ? -1 : 1) || x.seq - y.seq);
+    const clusters = [];
+    for (const c of cs){
+      const fits = (a, b) => dimOf(g.attribute) === "date" ? Math.abs(a.value - b.value) <= (a.step + b.step)/2 + rel
+        : compatible(a.value, a.step, b.value, b.step, rel);
+      const home = clusters.find(cl => cl.every(m => fits(c, m)));
+      if (home) home.push(c); else clusters.push([c]);
+    }
+    if (clusters.length > 1) out.push(g.group_key);
+  }
+  return out;
+}
+function viewTolerance(){
+  const days = dateOnly();
+  const scale = days ? (t => t) : (t => t/1000);     // slider units: days, or tenths of a percent
+  const label = t => days ? `${t} day${t===1?"":"s"}` : `${(t/10).toFixed(1)}%`;
+  if (!S.run._tolCurve){
+    S.run._tolCurve = [];
+    for (let t = 0; t <= (days ? 30 : 50); t++) S.run._tolCurve.push([t, conflictsAt(scale(t)).length]);
+  }
+  const curve = S.run._tolCurve, maxY = Math.max(1, ...curve.map(p => p[1]));
+  const maxT = days ? 30 : 50;
+  const W = 520, H = 160, px = x => 40 + x/maxT*(W-60), py = y => H-24 - y/maxY*(H-40);
+  const path = curve.map((p,i) => (i ? "L" : "M") + px(p[0]).toFixed(1) + "," + py(p[1]).toFixed(1)).join("");
+  const now = conflictsAt(scale(S.tol));
+  return `<div class="card"><h2>${days ? "Tolerance in days" : "Relative tolerance"} on top of stated precision</h2>
+    <div class="sub">${days ? "At 0 days, two dates conflict only if they are more than one day apart (a time-zone shift). A tolerance also merges dates up to that many days further apart."
+      : "At 0%, two figures conflict only if they cannot be roundings of one value. A relative tolerance also merges figures that differ by less than that share."}</div>
+    <div style="margin:10px 0"><input type="range" id="tol" min="0" max="${maxT}" value="${S.tol}"> <b>${label(S.tol)}</b>: ${now.length} conflicting groups</div>
+    <svg width="${W}" height="${H}" role="img" aria-label="conflicting groups by tolerance">
+      <line x1="40" y1="${H-24}" x2="${W-20}" y2="${H-24}" stroke="var(--line)"/><line x1="40" y1="10" x2="40" y2="${H-24}" stroke="var(--line)"/>
+      <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <circle cx="${px(S.tol)}" cy="${py(now.length)}" r="4" fill="var(--accent)"/>
+      ${(days ? [0,5,10,15,20,25,30] : [0,10,20,30,40,50]).map(x => `<text x="${px(x)}" y="${H-8}" font-size="11" fill="var(--ink3)" text-anchor="middle">${days ? x + "d" : (x/10) + "%"}</text>`).join("")}
+      <text x="34" y="${py(maxY)+4}" font-size="11" fill="var(--ink3)" text-anchor="end">${maxY}</text>
+      <text x="34" y="${py(0)+4}" font-size="11" fill="var(--ink3)" text-anchor="end">0</text>
+    </svg>
+    <div class="small" style="margin-top:6px">${now.map(k => { const g = indexRun(S.run).group[k]; return `<span class="chip st-conflict click" data-entity="${esc(g.entity)}">${esc(entityOf(g.entity).title)} &middot; ${esc(g.attribute)}</span>`; }).join("")}</div></div>`;
+}
+
+/* ---------- shell ---------- */
+function render(){
+  if (!S.bundle){ $("#main").innerHTML = '<div class="card err">No bundle loaded.</div>'; return; }
+  $("#foot").textContent = S.M.sources_note || "";
+  $("#missel").innerHTML = S.bundle.missions.length > 1 ? S.bundle.missions.map((m,i) => `<button data-mission="${i}" class="${S.M===m?"on":""}" title="${esc(m.description||"")}">${esc(m.title || m.name)}</button>`).join("") : "";
+  $("#missel").style.display = S.bundle.missions.length > 1 ? "" : "none";
+  $("#runsel").innerHTML = S.M.runs.map((r,i) => `<button data-run="${i}" class="${S.run===r?"on":""}" title="${esc(r.tag)}">${esc(r.model)}</button>`).join("");
+  for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on", b.dataset.tab === S.tab);
+  const views = {overview:viewOverview, grid:viewGrid, conflicts:viewConflicts, entity:viewEntity, tolerance:viewTolerance};
+  $("#main").innerHTML = views[S.tab]();
+}
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("[data-mission],[data-run],[data-tab],[data-entity],[data-type],[data-policy],[data-item]");
+  if (!t) return;
+  if (t.dataset.mission){ selectMission(+t.dataset.mission); }
+  else if (t.dataset.run){ S.run = S.M.runs[+t.dataset.run]; S.focusItem = null; }
+  else if (t.dataset.tab){ S.tab = t.dataset.tab; }
+  else if (t.dataset.entity){ S.entity = t.dataset.entity; S.tab = "entity"; S.focusItem = null; }
+  else if (t.dataset.type){ S.typeFilter = t.dataset.type; }
+  else if (t.dataset.item && t.classList.contains("cite")){ S.policy = t.dataset.policy; S.focusItem = t.dataset.item; }
+  else if (t.dataset.policy){ S.policy = t.dataset.policy; S.focusItem = null; }
+  else if (t.dataset.item){ S.focusItem = S.focusItem === t.dataset.item ? null : t.dataset.item; }
+  render();
+});
+document.addEventListener("change", ev => {
+  if (ev.target.id === "entsel"){ S.entity = ev.target.value; S.focusItem = null; render(); }
+});
+document.addEventListener("input", ev => { if (ev.target.id === "tol"){ S.tol = +ev.target.value; render(); $("#tol").focus(); } });
+$("#theme").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "" : "dark"; };
+$("#file").onchange = ev => { const f = ev.target.files[0]; if (!f) return; f.text().then(t => load(JSON.parse(t))).catch(e => alert("Not a Concordia bundle: " + e)); };
+
+function selectMission(i){
+  S.M = S.bundle.missions[i]; S.run = S.M.runs[0]; S.entity = null; S.focusItem = null; S.typeFilter = "all"; S.tol = 0;
+}
+function load(bundle){
+  if (bundle && !bundle.missions && bundle.runs) bundle = {version: 1, missions: [Object.assign({title: "Mission"}, bundle)]};
+  if (!bundle || !bundle.missions || !bundle.missions.length) throw new Error("bundle has no missions");
+  S.bundle = bundle; selectMission(0); render();
+}
+window.concordia = {
+  state: S, load, render,
+  show(opts){
+    if (opts.mission != null){ const i = S.bundle.missions.findIndex(m => m.name === opts.mission || m.title === opts.mission);
+      selectMission(i >= 0 ? i : +opts.mission); }
+    const rest = Object.assign({}, opts); delete rest.mission; delete rest.run; Object.assign(S, rest);
+    if (opts.run != null) S.run = S.M.runs.find(r => r.tag === opts.run || r.backend === opts.run) || S.M.runs[opts.run] || S.run;
+    render(); },
+  paper(on){ document.body.classList.toggle("paper", on !== false); }
+};
+(async function boot(){
+  try {
+    const inline = JSON.parse($("#bundle").textContent);
+    if (inline) return load(inline);
+  } catch (e) {}
+  for (const url of ["data/bundle.json", "../data/bundle.json", "../inspector/data/bundle.json"]){
+    try { const r = await fetch(url); if (r.ok) return load(await r.json()); } catch (e) {}
+  }
+  $("#main").innerHTML = '<div class="card">No bundle found. Use <b>Bundle&hellip;</b> to open <span class="fig">inspector/data/bundle.json</span>.</div>';
+})();
+</script>
+</body>
+</html>

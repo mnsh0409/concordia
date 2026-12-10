@@ -1,0 +1,444 @@
+{
+ "name": "multilingual-geo-48",
+ "title": "Multilingual Wikipedia",
+ "description": "48 landmarks with articles in five Wikipedia language editions; each language edition is read by its own agent.",
+ "sources_note": "Sources: Wikipedia lead sections (CC BY-SA 4.0); every quote links to its revision.",
+ "reference_note": "Reference: Wikidata values (CC0), never shown to the agents. Correct: a rounding of, or within 1% of, a reference value; populations are compared by year.",
+ "languages": [
+  "en",
+  "zh",
+  "ja",
+  "de",
+  "fr"
+ ],
+ "language_names": {
+  "en": "English",
+  "zh": "Chinese",
+  "ja": "Japanese",
+  "de": "German",
+  "fr": "French"
+ },
+ "attributes": {
+  "elevation": {
+   "unit": "m",
+   "dim": "length_m",
+   "wikidata": "P2044",
+   "time_varying": false,
+   "describe": "height above sea level (for a mountain its summit, for a lake its surface)"
+  },
+  "prominence": {
+   "unit": "m",
+   "dim": "length_m",
+   "wikidata": "P2660",
+   "time_varying": false,
+   "describe": "topographic prominence of the summit"
+  },
+  "length": {
+   "unit": "km",
+   "dim": "length_km",
+   "wikidata": "P2043",
+   "time_varying": false,
+   "describe": "length of the river"
+  },
+  "basin_area": {
+   "unit": "km2",
+   "dim": "area_km2",
+   "wikidata": "P2053",
+   "time_varying": false,
+   "describe": "area of the drainage basin"
+  },
+  "discharge": {
+   "unit": "m3/s",
+   "dim": "flow",
+   "wikidata": "P2225",
+   "time_varying": false,
+   "describe": "average discharge of the river"
+  },
+  "area": {
+   "unit": "km2",
+   "dim": "area_km2",
+   "wikidata": "P2046",
+   "time_varying": false,
+   "describe": "surface area (for a lake its water surface, for a city the area of the city)"
+  },
+  "max_depth": {
+   "unit": "m",
+   "dim": "length_m",
+   "wikidata": "P4511",
+   "time_varying": false,
+   "describe": "maximum depth of the lake"
+  },
+  "population": {
+   "unit": "count",
+   "dim": "count",
+   "wikidata": "P1082",
+   "time_varying": true,
+   "describe": "number of inhabitants"
+  },
+  "height": {
+   "unit": "m",
+   "dim": "length_m",
+   "wikidata": "P2048",
+   "time_varying": false,
+   "describe": "height of the structure"
+  },
+  "floors": {
+   "unit": "count",
+   "dim": "count",
+   "wikidata": "P1101",
+   "time_varying": false,
+   "describe": "number of floors above ground"
+  },
+  "opened": {
+   "unit": "year",
+   "dim": "year",
+   "wikidata": "P1619",
+   "time_varying": false,
+   "describe": "year the structure opened to the public"
+  }
+ },
+ "types": {
+  "mountain": {
+   "domain": {
+    "elevation": [
+     0,
+     8900
+    ],
+    "prominence": [
+     0,
+     8900
+    ]
+   },
+   "denial": [
+    {
+     "id": "dc_prominence",
+     "lhs": [
+      "prominence"
+     ],
+     "op": "<=",
+     "rhs": [
+      "elevation"
+     ],
+     "text": "prominence <= elevation"
+    }
+   ]
+  },
+  "river": {
+   "domain": {
+    "length": [
+     1,
+     7200
+    ],
+    "basin_area": [
+     1,
+     8000000
+    ],
+    "discharge": [
+     0.1,
+     250000
+    ]
+   }
+  },
+  "lake": {
+   "domain": {
+    "area": [
+     0.1,
+     400000
+    ],
+    "max_depth": [
+     0.1,
+     1700
+    ],
+    "elevation": [
+     -500,
+     6000
+    ]
+   }
+  },
+  "city": {
+   "domain": {
+    "population": [
+     1000,
+     50000000
+    ],
+    "area": [
+     1,
+     20000
+    ]
+   },
+   "denial": [
+    {
+     "id": "dc_density",
+     "lhs": [
+      "population",
+      "/",
+      "area"
+     ],
+     "op": "<=",
+     "rhs": [
+      50000
+     ],
+     "text": "population / area <= 50,000 per km2"
+    }
+   ]
+  },
+  "building": {
+   "domain": {
+    "height": [
+     10,
+     1000
+    ],
+    "floors": [
+     1,
+     200
+    ],
+    "opened": [
+     1800,
+     2026
+    ]
+   }
+  }
+ },
+ "entities": [
+  {
+   "id": "everest",
+   "title": "Mount Everest",
+   "type": "mountain"
+  },
+  {
+   "id": "k2",
+   "title": "K2",
+   "type": "mountain"
+  },
+  {
+   "id": "kangchenjunga",
+   "title": "Kangchenjunga",
+   "type": "mountain"
+  },
+  {
+   "id": "mont_blanc",
+   "title": "Mont Blanc",
+   "type": "mountain"
+  },
+  {
+   "id": "kilimanjaro",
+   "title": "Mount Kilimanjaro",
+   "type": "mountain"
+  },
+  {
+   "id": "denali",
+   "title": "Denali",
+   "type": "mountain"
+  },
+  {
+   "id": "aconcagua",
+   "title": "Aconcagua",
+   "type": "mountain"
+  },
+  {
+   "id": "fuji",
+   "title": "Mount Fuji",
+   "type": "mountain"
+  },
+  {
+   "id": "matterhorn",
+   "title": "Matterhorn",
+   "type": "mountain"
+  },
+  {
+   "id": "elbrus",
+   "title": "Mount Elbrus",
+   "type": "mountain"
+  },
+  {
+   "id": "nile",
+   "title": "Nile",
+   "type": "river"
+  },
+  {
+   "id": "amazon",
+   "title": "Amazon River",
+   "type": "river"
+  },
+  {
+   "id": "yangtze",
+   "title": "Yangtze",
+   "type": "river"
+  },
+  {
+   "id": "mississippi",
+   "title": "Mississippi River",
+   "type": "river"
+  },
+  {
+   "id": "danube",
+   "title": "Danube",
+   "type": "river"
+  },
+  {
+   "id": "rhine",
+   "title": "Rhine",
+   "type": "river"
+  },
+  {
+   "id": "mekong",
+   "title": "Mekong",
+   "type": "river"
+  },
+  {
+   "id": "yellow_river",
+   "title": "Yellow River",
+   "type": "river"
+  },
+  {
+   "id": "volga",
+   "title": "Volga",
+   "type": "river"
+  },
+  {
+   "id": "ganges",
+   "title": "Ganges",
+   "type": "river"
+  },
+  {
+   "id": "baikal",
+   "title": "Lake Baikal",
+   "type": "lake"
+  },
+  {
+   "id": "titicaca",
+   "title": "Lake Titicaca",
+   "type": "lake"
+  },
+  {
+   "id": "victoria",
+   "title": "Lake Victoria",
+   "type": "lake"
+  },
+  {
+   "id": "superior",
+   "title": "Lake Superior",
+   "type": "lake"
+  },
+  {
+   "id": "tanganyika",
+   "title": "Lake Tanganyika",
+   "type": "lake"
+  },
+  {
+   "id": "geneva",
+   "title": "Lake Geneva",
+   "type": "lake"
+  },
+  {
+   "id": "biwa",
+   "title": "Lake Biwa",
+   "type": "lake"
+  },
+  {
+   "id": "qinghai",
+   "title": "Qinghai Lake",
+   "type": "lake"
+  },
+  {
+   "id": "tahoe",
+   "title": "Lake Tahoe",
+   "type": "lake"
+  },
+  {
+   "id": "constance",
+   "title": "Lake Constance",
+   "type": "lake"
+  },
+  {
+   "id": "tokyo",
+   "title": "Tokyo",
+   "type": "city"
+  },
+  {
+   "id": "paris",
+   "title": "Paris",
+   "type": "city"
+  },
+  {
+   "id": "berlin",
+   "title": "Berlin",
+   "type": "city"
+  },
+  {
+   "id": "hong_kong",
+   "title": "Hong Kong",
+   "type": "city"
+  },
+  {
+   "id": "taipei",
+   "title": "Taipei",
+   "type": "city"
+  },
+  {
+   "id": "shanghai",
+   "title": "Shanghai",
+   "type": "city"
+  },
+  {
+   "id": "new_york",
+   "title": "New York City",
+   "type": "city"
+  },
+  {
+   "id": "kyoto",
+   "title": "Kyoto",
+   "type": "city"
+  },
+  {
+   "id": "munich",
+   "title": "Munich",
+   "type": "city"
+  },
+  {
+   "id": "lyon",
+   "title": "Lyon",
+   "type": "city"
+  },
+  {
+   "id": "burj_khalifa",
+   "title": "Burj Khalifa",
+   "type": "building"
+  },
+  {
+   "id": "taipei_101",
+   "title": "Taipei 101",
+   "type": "building"
+  },
+  {
+   "id": "shanghai_tower",
+   "title": "Shanghai Tower",
+   "type": "building"
+  },
+  {
+   "id": "skytree",
+   "title": "Tokyo Skytree",
+   "type": "building"
+  },
+  {
+   "id": "eiffel",
+   "title": "Eiffel Tower",
+   "type": "building"
+  },
+  {
+   "id": "empire_state",
+   "title": "Empire State Building",
+   "type": "building"
+  },
+  {
+   "id": "petronas",
+   "title": "Petronas Towers",
+   "type": "building"
+  },
+  {
+   "id": "one_wtc",
+   "title": "One World Trade Center",
+   "type": "building"
+  }
+ ]
+}

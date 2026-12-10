@@ -1,0 +1,29 @@
+{
+ "retrieved": "2026-12-06T05:43:57Z",
+ "documents": 240,
+ "reference_values": 587,
+ "entities": 48,
+ "errors": [],
+ "user_agent": "ConcordiaDemo/0.1 (DASFAA 2027 demonstration; https://github.com/mnsh0409; ng_siuhin@iis.sinica.edu.tw) python-urllib",
+ "extracted_again": [
+  {
+   "at": "2026-12-06T11:10:28Z",
+   "documents": [
+    {
+     "doc_id": "paris:de",
+     "revid": 271876832,
+     "old_sha256": "88f2e84d51e98f314d8860d537c49d7bd219d9fb334e3ac596a2dc6b07369b07",
+     "sha256": "c12bf4913c468da593cb8cd2ccb9b82f533aebb6da5a368ea1cebff541796169",
+     "text_changed": true
+    },
+    {
+     "doc_id": "lyon:de",
+     "revid": 271110459,
+     "old_sha256": "b0ccd3987f2f2a3d7c595cea432f1cc9600df11167d15b338906cfd9ecf04731",
+     "sha256": "c03bd9a43d9e4381af70af3e95596aebf20b69ab379300a224c8bc051a2731ed",
+     "text_changed": true
+    }
+   ]
+  }
+ ]
+}

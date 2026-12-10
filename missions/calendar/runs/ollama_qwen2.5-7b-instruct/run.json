@@ -1,0 +1,29 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b-instruct",
+ "mode": "record",
+ "started": "2026-12-06T11:11:40Z",
+ "seed": 2027,
+ "rel_tol": 0.0,
+ "schema": "db-calendar-2027",
+ "sources_sha256": "870c37f5c9a81092152a84b9a0539a52a9a08ae74702a0069f594e3acff8faaa",
+ "stages": [
+  "read",
+  "gate",
+  "reconcile",
+  "write"
+ ],
+ "backend_config": {
+  "model": "qwen2.5:7b-instruct",
+  "think": null,
+  "num_ctx": 16384
+ },
+ "documents_read": 28,
+ "reader_errors": 0,
+ "llm": {
+  "replayed": 81,
+  "fetched": 3,
+  "failed": 0
+ },
+ "finished": "2026-12-06T11:11:54Z"
+}

@@ -1,0 +1,2471 @@
+{
+ "gate": {
+  "claims": 735,
+  "accepted": 676,
+  "rejected": {
+   "figure_not_in_quote": 31,
+   "quote_not_in_source": 9,
+   "out_of_domain": 2,
+   "misread_figure": 17
+  },
+  "quote_match": {
+   "exact": 608,
+   "pieces": 12,
+   "fuzzy": 53,
+   "abridged": 3
+  },
+  "by_lang": {
+   "en": {
+    "claims": 171,
+    "accepted": 147,
+    "rejected": {
+     "figure_not_in_quote": 10,
+     "quote_not_in_source": 5,
+     "misread_figure": 9
+    },
+    "conflict_events": 80,
+    "fuzzy_quotes": 24
+   },
+   "zh": {
+    "claims": 151,
+    "accepted": 134,
+    "rejected": {
+     "figure_not_in_quote": 11,
+     "quote_not_in_source": 2,
+     "misread_figure": 4
+    },
+    "conflict_events": 62,
+    "fuzzy_quotes": 17
+   },
+   "ja": {
+    "claims": 129,
+    "accepted": 123,
+    "rejected": {
+     "figure_not_in_quote": 4,
+     "misread_figure": 2
+    },
+    "conflict_events": 60,
+    "fuzzy_quotes": 6
+   },
+   "de": {
+    "claims": 144,
+    "accepted": 140,
+    "rejected": {
+     "quote_not_in_source": 2,
+     "figure_not_in_quote": 1,
+     "out_of_domain": 1
+    },
+    "conflict_events": 71,
+    "fuzzy_quotes": 13
+   },
+   "fr": {
+    "claims": 140,
+    "accepted": 132,
+    "rejected": {
+     "figure_not_in_quote": 5,
+     "out_of_domain": 1,
+     "misread_figure": 2
+    },
+    "conflict_events": 65,
+    "fuzzy_quotes": 18
+   }
+  },
+  "groups": {
+   "conflict": 91,
+   "consensus": 39,
+   "single": 27
+  },
+  "conflict_types": {
+   "survey_or_date": 37,
+   "source_disagreement": 31,
+   "definition": 23
+  },
+  "reconciled_without_preference": 4,
+  "clusters_dropped": 0,
+  "denial_flags": {
+   "dc:dc_density": 15,
+   "dc:dc_prominence": 18
+  }
+ },
+ "accuracy": {
+  "pairs": 134,
+  "policies": {
+   "lww": {
+    "correct": 98.25,
+    "wrong": 35.75
+   },
+   "fww": {
+    "correct": 105.1,
+    "wrong": 28.9
+   },
+   "vote": {
+    "correct": 103,
+    "flagged_ok": 11,
+    "flagged_wrong": 6,
+    "wrong": 14
+   },
+   "concordia": {
+    "correct": 108,
+    "wrong_contested": 18,
+    "wrong": 3,
+    "flagged_ok": 4,
+    "flagged_wrong": 1
+   },
+   "any_accepted": {
+    "correct": 123,
+    "wrong": 11
+   }
+  },
+  "per_pair": [
+   {
+    "entity": "aconcagua",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     6962.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "aconcagua",
+    "attribute": "prominence",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "zh"
+    ],
+    "reference": [
+     6962.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "flagged_ok",
+    "concordia": "correct"
+   },
+   {
+    "entity": "amazon",
+    "attribute": "basin_area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     7050000.0
+    ],
+    "lww_correct_share": 0.4,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "amazon",
+    "attribute": "discharge",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     209000.0,
+     168700.0
+    ],
+    "lww_correct_share": 0.6,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "amazon",
+    "attribute": "length",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     6400.0
+    ],
+    "lww_correct_share": 0.2,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "baikal",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     31722.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "baikal",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja"
+    ],
+    "reference": [
+     455.5
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "baikal",
+    "attribute": "max_depth",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja"
+    ],
+    "reference": [
+     1642.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "berlin",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     891.12
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "berlin",
+    "attribute": "population",
+    "version": null,
+    "channels": [
+     "en",
+     "ja"
+    ],
+    "reference": [
+     3850000.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "berlin",
+    "attribute": "population",
+    "version": 2019,
+    "channels": [
+     "ja"
+    ],
+    "reference": [
+     3644826.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "berlin",
+    "attribute": "population",
+    "version": 2022,
+    "channels": [
+     "en"
+    ],
+    "reference": [
+     3677472.0,
+     3755251.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "wrong",
+    "concordia": "wrong"
+   },
+   {
+    "entity": "berlin",
+    "attribute": "population",
+    "version": 2023,
+    "channels": [
+     "zh"
+    ],
+    "reference": [
+     3782202.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "berlin",
+    "attribute": "population",
+    "version": 2024,
+    "channels": [
+     "fr"
+    ],
+    "reference": [
+     3685265.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "berlin",
+    "attribute": "population",
+    "version": 2025,
+    "channels": [
+     "de",
+     "en"
+    ],
+    "reference": [
+     3700577.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "biwa",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     669.26
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "flagged_ok",
+    "concordia": "correct"
+   },
+   {
+    "entity": "biwa",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     84.371
+    ],
+    "lww_correct_share": 0.6,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "biwa",
+    "attribute": "max_depth",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     104.1
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "burj_khalifa",
+    "attribute": "floors",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     163.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "burj_khalifa",
+    "attribute": "height",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     828.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "burj_khalifa",
+    "attribute": "opened",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     2010.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "constance",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     536.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "constance",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     395.23
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "constance",
+    "attribute": "max_depth",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     251.14,
+     90.0
+    ],
+    "lww_correct_share": 0.6,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "danube",
+    "attribute": "basin_area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     801463.0
+    ],
+    "lww_correct_share": 0.4,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "danube",
+    "attribute": "discharge",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     5433.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "danube",
+    "attribute": "length",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     2850.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "denali",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     6190.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "denali",
+    "attribute": "prominence",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "zh"
+    ],
+    "reference": [
+     6155.0
+    ],
+    "lww_correct_share": 0.6667,
+    "vote": "flagged_ok",
+    "concordia": "flagged_ok"
+   },
+   {
+    "entity": "eiffel",
+    "attribute": "floors",
+    "version": null,
+    "channels": [
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     3.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "eiffel",
+    "attribute": "height",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     330.0
+    ],
+    "lww_correct_share": 0.6,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "eiffel",
+    "attribute": "opened",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     1889.0,
+     1889.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "elbrus",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     5642.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "elbrus",
+    "attribute": "prominence",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "zh"
+    ],
+    "reference": [
+     4741.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "empire_state",
+    "attribute": "height",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     453.0,
+     457.20000000000005
+    ],
+    "lww_correct_share": 0.4,
+    "vote": "flagged_ok",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "empire_state",
+    "attribute": "opened",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     1931.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "everest",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     8848.86
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "everest",
+    "attribute": "prominence",
+    "version": null,
+    "channels": [
+     "en",
+     "zh"
+    ],
+    "reference": [
+     8848.86
+    ],
+    "lww_correct_share": 0.5,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "fuji",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     3777.24
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "ganges",
+    "attribute": "basin_area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     1060000.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "flagged_wrong"
+   },
+   {
+    "entity": "ganges",
+    "attribute": "discharge",
+    "version": null,
+    "channels": [
+     "de",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     12000.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "ganges",
+    "attribute": "length",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     2525.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "geneva",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     581.3
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "geneva",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     372.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "geneva",
+    "attribute": "max_depth",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     309.0,
+     152.7
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "hong_kong",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     1105.69,
+     1649.34,
+     2755.03
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "hong_kong",
+    "attribute": "population",
+    "version": 2021,
+    "channels": [
+     "de",
+     "en",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     7413070.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "k2",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     8611.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "k2",
+    "attribute": "prominence",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "zh"
+    ],
+    "reference": [
+     4020.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "kangchenjunga",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     8586.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "kangchenjunga",
+    "attribute": "prominence",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "zh"
+    ],
+    "reference": [
+     3922.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "kilimanjaro",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     5895.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "kilimanjaro",
+    "attribute": "prominence",
+    "version": null,
+    "channels": [
+     "en",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     5895.0
+    ],
+    "lww_correct_share": 0.6667,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "kyoto",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     827.83
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "kyoto",
+    "attribute": "population",
+    "version": 2020,
+    "channels": [
+     "en"
+    ],
+    "reference": [
+     1463723.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "lyon",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     47.87
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "lyon",
+    "attribute": "population",
+    "version": 2020,
+    "channels": [
+     "zh"
+    ],
+    "reference": [
+     522228.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_ok",
+    "concordia": "correct"
+   },
+   {
+    "entity": "lyon",
+    "attribute": "population",
+    "version": 2021,
+    "channels": [
+     "ja"
+    ],
+    "reference": [
+     522250.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "lyon",
+    "attribute": "population",
+    "version": 2023,
+    "channels": [
+     "de",
+     "en",
+     "fr"
+    ],
+    "reference": [
+     519127.0
+    ],
+    "lww_correct_share": 0.3333,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "matterhorn",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     4477.54
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "matterhorn",
+    "attribute": "prominence",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "zh"
+    ],
+    "reference": [
+     1043.0
+    ],
+    "lww_correct_share": 0.6667,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "mekong",
+    "attribute": "basin_area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     810000.0
+    ],
+    "lww_correct_share": 0.4,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "mekong",
+    "attribute": "discharge",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     15000.0
+    ],
+    "lww_correct_share": 0.6,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "mekong",
+    "attribute": "length",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     4350.0
+    ],
+    "lww_correct_share": 0.4,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "mississippi",
+    "attribute": "basin_area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     2981000.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "mississippi",
+    "attribute": "discharge",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "zh"
+    ],
+    "reference": [
+     12743.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "mississippi",
+    "attribute": "length",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     3766.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "flagged_ok",
+    "concordia": "correct"
+   },
+   {
+    "entity": "mont_blanc",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     4805.59
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "mont_blanc",
+    "attribute": "prominence",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "zh"
+    ],
+    "reference": [
+     4692.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "munich",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     310.71
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "munich",
+    "attribute": "population",
+    "version": 2024,
+    "channels": [
+     "ja"
+    ],
+    "reference": [
+     1505005.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "wrong",
+    "concordia": "wrong"
+   },
+   {
+    "entity": "munich",
+    "attribute": "population",
+    "version": 2025,
+    "channels": [
+     "de",
+     "en",
+     "fr"
+    ],
+    "reference": [
+     1505036.0
+    ],
+    "lww_correct_share": 0.6667,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "new_york",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     1213.369839
+    ],
+    "lww_correct_share": 0.4,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "new_york",
+    "attribute": "population",
+    "version": 2020,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja"
+    ],
+    "reference": [
+     8804190.0
+    ],
+    "lww_correct_share": 0.75,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "nile",
+    "attribute": "basin_area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     3400000.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "nile",
+    "attribute": "discharge",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     2830.0
+    ],
+    "lww_correct_share": 0.4,
+    "vote": "flagged_ok",
+    "concordia": "flagged_ok"
+   },
+   {
+    "entity": "nile",
+    "attribute": "length",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     6650.0
+    ],
+    "lww_correct_share": 0.6,
+    "vote": "correct",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "one_wtc",
+    "attribute": "height",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     541.3
+    ],
+    "lww_correct_share": 0.6,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "one_wtc",
+    "attribute": "opened",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     2014.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "paris",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     105.4
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "paris",
+    "attribute": "population",
+    "version": 2017,
+    "channels": [
+     "zh"
+    ],
+    "reference": [
+     2187526.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "paris",
+    "attribute": "population",
+    "version": 2020,
+    "channels": [
+     "zh"
+    ],
+    "reference": [
+     2145906.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "paris",
+    "attribute": "population",
+    "version": 2023,
+    "channels": [
+     "de",
+     "fr"
+    ],
+    "reference": [
+     2103778.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "petronas",
+    "attribute": "floors",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     88.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "petronas",
+    "attribute": "height",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     452.01840000000004
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "petronas",
+    "attribute": "opened",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     1999.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "qinghai",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     4400.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "qinghai",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     3266.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "qinghai",
+    "attribute": "max_depth",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     21.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "rhine",
+    "attribute": "basin_area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     185000.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "rhine",
+    "attribute": "discharge",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     2200.0
+    ],
+    "lww_correct_share": 0.4,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "rhine",
+    "attribute": "length",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     1232.7
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "shanghai",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     6341.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "shanghai",
+    "attribute": "population",
+    "version": 2020,
+    "channels": [
+     "de"
+    ],
+    "reference": [
+     24870895.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "shanghai_tower",
+    "attribute": "floors",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja"
+    ],
+    "reference": [
+     128.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "shanghai_tower",
+    "attribute": "height",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     632.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "shanghai_tower",
+    "attribute": "opened",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja"
+    ],
+    "reference": [
+     2014.0
+    ],
+    "lww_correct_share": 0.75,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "skytree",
+    "attribute": "floors",
+    "version": null,
+    "channels": [
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     29.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "skytree",
+    "attribute": "height",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     634.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "skytree",
+    "attribute": "opened",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     2012.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "superior",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     82350.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "superior",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     183.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "superior",
+    "attribute": "max_depth",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     406.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "tahoe",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     502.0
+    ],
+    "lww_correct_share": 0.4,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "tahoe",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     1899.5
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "tahoe",
+    "attribute": "max_depth",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     501.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "taipei",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     271.7997
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "taipei",
+    "attribute": "population",
+    "version": 2020,
+    "channels": [
+     "fr"
+    ],
+    "reference": [
+     2603150.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "flagged_ok",
+    "concordia": "correct"
+   },
+   {
+    "entity": "taipei",
+    "attribute": "population",
+    "version": 2024,
+    "channels": [
+     "ja"
+    ],
+    "reference": [
+     2506767.0,
+     2504731.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "flagged_ok",
+    "concordia": "correct"
+   },
+   {
+    "entity": "taipei",
+    "attribute": "population",
+    "version": 2025,
+    "channels": [
+     "de"
+    ],
+    "reference": [
+     2442991.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "taipei",
+    "attribute": "population",
+    "version": 2026,
+    "channels": [
+     "zh"
+    ],
+    "reference": [
+     2429429.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "taipei_101",
+    "attribute": "floors",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     101.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "taipei_101",
+    "attribute": "height",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     508.0,
+     2.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "taipei_101",
+    "attribute": "opened",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     2005.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "tanganyika",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     32900.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "tanganyika",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja"
+    ],
+    "reference": [
+     773.0
+    ],
+    "lww_correct_share": 0.75,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "tanganyika",
+    "attribute": "max_depth",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja"
+    ],
+    "reference": [
+     1433.0,
+     570.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "wrong",
+    "concordia": "wrong"
+   },
+   {
+    "entity": "titicaca",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     8372.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "titicaca",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     3812.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "titicaca",
+    "attribute": "max_depth",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     489.0
+    ],
+    "lww_correct_share": 0.0,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "tokyo",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     2194.05
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "tokyo",
+    "attribute": "population",
+    "version": 2022,
+    "channels": [
+     "fr"
+    ],
+    "reference": [
+     14264798.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "victoria",
+    "attribute": "area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     68100.0
+    ],
+    "lww_correct_share": 0.2,
+    "vote": "flagged_ok",
+    "concordia": "flagged_ok"
+   },
+   {
+    "entity": "victoria",
+    "attribute": "elevation",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     1133.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "victoria",
+    "attribute": "max_depth",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     83.0
+    ],
+    "lww_correct_share": 0.6,
+    "vote": "correct",
+    "concordia": "flagged_ok"
+   },
+   {
+    "entity": "volga",
+    "attribute": "basin_area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     1360000.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "volga",
+    "attribute": "discharge",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     8060.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "volga",
+    "attribute": "length",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     3530.0
+    ],
+    "lww_correct_share": 0.4,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "yangtze",
+    "attribute": "basin_area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     1808500.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "yangtze",
+    "attribute": "discharge",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "zh"
+    ],
+    "reference": [
+     31900.0
+    ],
+    "lww_correct_share": 0.5,
+    "vote": "wrong",
+    "concordia": "wrong_contested"
+   },
+   {
+    "entity": "yangtze",
+    "attribute": "length",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     6300.0
+    ],
+    "lww_correct_share": 0.4,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "yellow_river",
+    "attribute": "basin_area",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     752000.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "flagged_ok",
+    "concordia": "correct"
+   },
+   {
+    "entity": "yellow_river",
+    "attribute": "discharge",
+    "version": null,
+    "channels": [
+     "de",
+     "fr",
+     "zh"
+    ],
+    "reference": [
+     2571.0
+    ],
+    "lww_correct_share": 1.0,
+    "vote": "correct",
+    "concordia": "correct"
+   },
+   {
+    "entity": "yellow_river",
+    "attribute": "length",
+    "version": null,
+    "channels": [
+     "de",
+     "en",
+     "fr",
+     "ja",
+     "zh"
+    ],
+    "reference": [
+     5464.0
+    ],
+    "lww_correct_share": 0.8,
+    "vote": "correct",
+    "concordia": "correct"
+   }
+  ]
+ },
+ "deliverables": {
+  "append_only": {
+   "sentences": 106,
+   "numbers": 347,
+   "supported": 346,
+   "unsupported": 1,
+   "facts_multi_with_correct": 71,
+   "facts_single_correct": 25,
+   "facts_multi_all_wrong": 12,
+   "facts_single_wrong": 3
+  },
+  "concordia": {
+   "sentences": 102,
+   "numbers": 279,
+   "supported": 279,
+   "facts_multi_with_correct": 47,
+   "facts_single_correct": 51,
+   "facts_single_wrong": 9,
+   "facts_multi_all_wrong": 4
+  },
+  "lww": {
+   "sentences": 119,
+   "numbers": 138,
+   "supported": 138,
+   "facts_single_correct": 80,
+   "facts_single_wrong": 31
+  },
+  "vote": {
+   "sentences": 112,
+   "numbers": 223,
+   "supported": 223,
+   "facts_single_correct": 87,
+   "facts_multi_with_correct": 8,
+   "facts_single_wrong": 12,
+   "facts_multi_all_wrong": 4
+  }
+ }
+}

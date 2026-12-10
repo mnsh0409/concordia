@@ -1,0 +1,28 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b-instruct",
+ "mode": "record",
+ "started": "2026-12-06T08:20:13Z",
+ "seed": 2027,
+ "rel_tol": 0.0,
+ "schema": "trial-figures-10",
+ "sources_sha256": "48bf5982c6d91bf660621aaad7b84525096aae645e3dcb8e38f56db110ee236b",
+ "stages": [
+  "gate",
+  "reconcile",
+  "write"
+ ],
+ "backend_config": {
+  "model": "qwen2.5:7b-instruct",
+  "think": null,
+  "num_ctx": 16384
+ },
+ "documents_read": 37,
+ "reader_errors": 0,
+ "llm": {
+  "replayed": 62,
+  "fetched": 0,
+  "failed": 0
+ },
+ "finished": "2026-12-06T08:20:13Z"
+}
