@@ -19,7 +19,7 @@ from .sources import html_to_text
 from .util import now_iso, read_json, read_jsonl, say, sha256_text, write_json, write_jsonl
 
 USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
-              "Chrome/131.0 Safari/537.36 ConcordiaDemo/0.2 (DASFAA 2027 demonstration; ng_siuhin@iis.sinica.edu.tw)")
+              "Chrome/131.0 Safari/537.36 ConcordiaDemo/0.2 (DASFAA 2027 demonstration; ng_siuhin@yahoo.com)")
 _MONTH = (r"(?:January|February|March|April|May|June|July|August|September|October|November|December|"
           r"Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)")
 DATE_HINT = re.compile(r"%s\.?\s+\d{1,2}|\d{1,2}(?:st|nd|rd|th)?\s+%s|\d{1,2}-%s-\d{4}|\d{4}-\d{2}-\d{2}"

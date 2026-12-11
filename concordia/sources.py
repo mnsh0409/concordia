@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 from .util import now_iso, sha256_text, say
 
 USER_AGENT = ("ConcordiaDemo/0.1 (DASFAA 2027 demonstration; https://github.com/mnsh0409; "
-              "ng_siuhin@iis.sinica.edu.tw) python-urllib")
+              "ng_siuhin@yahoo.com) python-urllib")
 
 WD_UNITS = {  # Wikidata unit item -> (dimension, factor to canonical unit)
     "Q11573": ("length", 1.0), "Q828224": ("length", 1000.0), "Q3710": ("length", 0.3048),

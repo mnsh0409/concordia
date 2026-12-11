@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
-TOOL = "&tool=concordia-demo&email=ng_siuhin@iis.sinica.edu.tw"
+TOOL = "&tool=concordia-demo&email=ng_siuhin@yahoo.com"
 OUT = Path(__file__).resolve().parents[1] / "missions" / "science" / "data"
 
 TRIALS = [
