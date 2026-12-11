@@ -1,5 +1,5 @@
 @echo off
-rem Recording run D: two source fixes from the pre-submission audit, then the affected missions again.
+rem Recording run D: two source fixes, then the affected missions again.
 rem 1. Extract the German Lyon and Paris articles again from the revisions already recorded. The fixed
 rem    extractor pairs an infobox label cell and value cell of two lines each line by line, so the
 rem    commune's area and population are no longer labeled "Aire urbaine".

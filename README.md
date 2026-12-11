@@ -66,8 +66,15 @@ backend needs an API key; the Ollama backend needs Ollama 0.5 or later running l
 
 ## Replaying offline
 
-A replay needs no key, no network and no running Ollama. In a clone of this repository, one
-command per recorded run:
+A replay needs no key, no network and no running Ollama. To start:
+
+```powershell
+git clone https://github.com/mnsh0409/concordia.git
+cd concordia
+python -m unittest discover -s tests
+```
+
+Then, one command per recorded run:
 
 ```powershell
 python -m concordia run --backend openai --replay
@@ -78,15 +85,17 @@ python -m concordia --mission calendar run --backend openai --replay
 python -m concordia --mission calendar run --backend ollama --replay
 ```
 
-Each replay rebuilds its run's folder, `runs\<backend>_<model>\` of the mission's folder, from the
-recorded calls in `cache\`: the extractions, reconciliations and fact sheets (`*.jsonl`) and
+Each replay rebuilds its run's folder, `runs/<backend>_<model>/` of the mission's folder, from the
+recorded calls in `cache/`: the extractions, reconciliations and fact sheets (`*.jsonl`) and
 `metrics.json` byte for byte, and `store.sqlite` with the same contents (its bytes depend on the
 SQLite version). To compare with the release, run `git status` afterwards: it lists at most each
 run's `run.json`, the log of the replay itself, and `store.sqlite`. The first command ends with
 `llm calls replayed 523, fetched 0, failed 0`, and its `metrics.json` counts 735 claims, 676 of
 them accepted.
 
-Useful SQL on `store.sqlite`: `SELECT * FROM lineage` (sentence to claim to source),
+Each `store.sqlite` opens in any SQLite client, for example
+`sqlite3 runs/openai_gpt-4o-mini-2024-07-18/store.sqlite` (or `python -m sqlite3` with Python 3.12 or
+later). Useful SQL: `SELECT * FROM lineage` (sentence to claim to source),
 `SELECT * FROM grp WHERE status='conflict'`, `SELECT reason, COUNT(*) FROM claim WHERE
 status='rejected' GROUP BY reason`. The commands are the same on Linux and macOS (with `/` in
 paths); the `.bat` scripts are for Windows.
@@ -119,7 +128,7 @@ The examples in the paper, in the Wikipedia run with GPT-4o-mini unless noted:
 | Shanghai's 70.5 million, above the domain's 50 million | claim `c0087` |
 | The four rejected writes that reworded the sentence they quoted | claims `c0150`, `c0374`, `c0681`, `c0693`; the other 54 rejected writes besides `c0087` are agent errors |
 | Lyon's area as three definitions | claims `c0121` to `c0123`, group `lyon\|area` |
-| Taipei's area, 271,8 km² read as 271,800 km² | claim `c0159` of the qwen2.5:7b-instruct run |
+| The 33 denial-constraint flags, among them Kilimanjaro's Shira and Mawenzi cones (3,962 m and 5,149 m) written as its elevation, below its prominence | table `conflict_edge`, kinds starting with `dc:`; claims `c0264` and `c0265` against `c0292` |
 | SIGMOD's initial and final decision dates | groups `sigmod27\|notification\|1` to `\|4` of the calendar run with GPT-4o-mini |
 
 ## Missions
@@ -166,7 +175,7 @@ python -m concordia --mission <m> run --backend openai --stages gate,reconcile,w
 python -m concordia --mission <m> run --backend ollama --stages gate,reconcile,write
 ```
 
-Every LLM call is stored in `cache\<backend>_<model>.jsonl` inside the mission folder. A repeated
+Every LLM call is stored in `cache/<backend>_<model>.jsonl` inside the mission folder. A repeated
 command only calls the model for requests it has not seen.
 
 ### Recording history (for maintainers)
@@ -189,8 +198,8 @@ python -m concordia refetch lyon:de paris:de
 ## Live demonstration
 
 `refetch_calendar.bat` fetches the conference pages again and runs every stage on a copy of the
-calendar mission in `live\`, so the recorded runs stay as they are, then builds an inspector for
-the new run, `live\concordia_inspector_live.html`:
+calendar mission in `live/`, so the recorded runs stay as they are, then builds an inspector for
+the new run, `live/concordia_inspector_live.html`:
 
 ```powershell
 .\refetch_calendar.bat ollama
@@ -199,7 +208,7 @@ the new run, `live\concordia_inspector_live.html`:
 
 Calls whose input did not change are replayed from the copied cache, so only pages that changed
 are read again; the script stops if no official call page could be fetched (no network). With
-`openai`, a key in the environment variable `OPENAI_API_KEY` also works. To add a conference, add its entry to `live\missions\calendar\mission.json` (`id`,
+`openai`, a key in the environment variable `OPENAI_API_KEY` also works. To add a conference, add its entry to `live/missions/calendar/mission.json` (`id`,
 `title`, `"type": "edition"`, `full_name`, `acronym`, `year` and the `official` call-page URLs, as in
 the shipped entries) and run the script again; its sources are the official page and, if listed,
 WikiCFP (the ccf-deadlines data ship with the mission), and it has no reference values.
@@ -212,7 +221,7 @@ WikiCFP (the ccf-deadlines data ship with the mission), and it has no reference 
 | `missions/science/`, `missions/calendar/` | the other two missions, each with `mission.json`, `data/`, `cache/` and `runs/` |
 | `missions/science/data/` | `sources.jsonl` (the abstracts the agents read) and `reference.jsonl` (reference values), which a replay uses, and `selection_log.txt`, the choices `tools/finalize_science.py` made among the candidates that `tools/collect_science.py` fetches from PubMed (the candidates themselves are not published) |
 | `concordia/` | the system (gate in `memory.py`, number and date formats in `normalize.py`, agents in `agents.py`, memory views in `policies.py`) |
-| `data/` | fetched Wikipedia sources (CC BY-SA 4.0, with URL and revision id) and Wikidata reference values (CC0) |
+| `data/` | fetched Wikipedia sources (CC BY-SA 4.0, with URL and revision id), Wikidata reference values (CC0), and `entities.json`, each entity's Wikidata id and article titles as fetched (not the mission file of the same name at the top level) |
 | `cache/` | recorded LLM calls |
 | `runs/` | one folder per backend and model: extractions, reconciliations, fact sheets, `metrics.json`, `store.sqlite`, and `run.json` (the log of the run) |
 | `inspector/` | the inspector (`index.html`); `python -m concordia export` writes its data, `inspector/data/bundle.json` |
